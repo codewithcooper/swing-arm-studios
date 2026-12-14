@@ -5,21 +5,22 @@
 ## Services and guidance
 - [AI app development for small businesses](https://www.swingarmstudios.com/ai-app-development-small-business/) — useful workflows, scoped first versions, human review.
 - [Finish an unfinished app](https://www.swingarmstudios.com/finish-stuck-app/) — audit access, test real workflows, decide whether to repair or rebuild.
-- [Custom small business websites](https://www.swingarmstudios.com/small-business-websites/) — customer clarity and a path to future features.
+- [Custom small business websites](https://www.swingarmstudios.com/small-business-websites/) — website-only builds with an optional contact form that sends email.
 - [App developer in Fort Myers and Southwest Florida](https://www.swingarmstudios.com/app-developer-fort-myers/) — local meetings where practical, remote collaboration elsewhere.
 - [Kajabi setup, church and ministry apps](https://www.swingarmstudios.com/kajabi-and-ministry-apps/) — course, content and ministry workflows.
-- [App and website maintenance and care](https://www.swingarmstudios.com/app-maintenance-and-care/) — updates, fixes and scoped small improvements after launch.
+- [App and website maintenance and care](https://www.swingarmstudios.com/app-maintenance-and-care/) — website-only upkeep, store app care, and separately scoped SaaS care.
 
 ## Verified project status as described on the site
 - Project 3|26 (Brian's own product): live on Apple App Store and Google Play with paying subscribers; accounts, payments, and store submission in the live product: https://project326.io/
 - Dawn Conwell Studios (client work): online store live at https://dawnconwellart.com/ and iOS app launched December 10, 2026: https://apps.apple.com/us/app/dawn-conwell-studios/id6843185046. Google Play in progress.
 - InSeason (co-built pilot): in development for a January 2027 soccer pilot; not launched. https://www.inseasonathlete.com/
 
-## Starting prices
+## Pricing
+- Website only: $499 to build and $19.99/month upkeep. A simple contact form that sends email can be included. No database, login, store, or custom backend.
+- Apps and SaaS: builds start at $1,999 in quoted milestones. You own the accounts, code, data, and customers. Store app builds include Apple App Store and Google Play submission. Payment, app-store, and AI costs are extra. Ongoing SaaS care is scoped in writing.
+- Store app care: $199/month. Keep your app in the Apple App Store and Google Play with operating system and store compliance updates, monitoring, and small fixes. New features are scoped separately.
 - Existing-build review: $300 for what works, what is broken, what launch requires, and a fixed quote to finish.
-- New builds: from $1,999 for the smallest useful scoped build in quoted milestones under the client's accounts, including Apple App Store and Google Play submission. Final price and timeline are confirmed in writing after a scope call, before work starts. Payment, app-store, and AI costs are extra.
-- Ongoing care: from $60 per month, with coverage agreed in writing.
-- No work starts until scope, final price, and timeline are agreed in writing.
+- Scope, final price, and timeline are agreed in writing before work starts.
 
 ## Contact
 [Contact Swing Arm Studios](https://www.swingarmstudios.com/#contact). Online form delivery may require configuration; an email-draft fallback is available.
