@@ -8,7 +8,7 @@ a{color:var(--cobalt)}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.02;margin:0}
 .scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cobalt),var(--teal),var(--coral));z-index:200}
 .site-header{position:fixed;inset:0 0 auto;z-index:100;transition:background .35s,box-shadow .35s,backdrop-filter .35s}
-.site-header.scrolled{background:rgba(5,9,20,.78);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.site-header.scrolled{background:#081426;backdrop-filter:none;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-family:Montserrat,system-ui,sans-serif;font-size:1.05rem;letter-spacing:.01em}
 .brand strong{color:var(--teal)}
@@ -200,7 +200,7 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.02;margin:0}
 :root{--ink:#07111f;--navy:#0a1935;--navy2:#102449;--cobalt:#17365c;--cobalt-light:#426181;--teal:#f58b32;--coral:#f58b32;--orange:#f58b32;--paper:#f8f9fb;--muted:#9fb0c6;--radius:22px;--shadow:0 18px 44px rgba(10,30,60,.14)}
 ::selection{background:var(--cobalt);color:#fff}
 .scroll-progress{background:linear-gradient(90deg,var(--cobalt),var(--teal))}
-.site-header.scrolled{background:rgba(8,20,38,.88);box-shadow:0 10px 32px rgba(0,0,0,.28)}
+.site-header.scrolled{background:#081426;backdrop-filter:none;box-shadow:0 10px 32px rgba(0,0,0,.28)}
 .logo{box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .brand strong{color:#f58b32}
 .site-header nav a:not(.nav-cta)::after{background:linear-gradient(90deg,var(--cobalt-light),var(--teal))}
@@ -1014,7 +1014,7 @@ body{overflow-x:clip}
   .phone{box-shadow:0 16px 36px rgba(0,0,0,.29),inset 0 0 0 1px rgba(255,255,255,.12)}
   .phone-back,.phone-front,.phone-dawn{box-shadow:0 16px 36px rgba(0,0,0,.29),inset 0 0 0 1px rgba(255,255,255,.12)}
   .launch-smoke span{filter:blur(1.5px)}
-  .site-header.scrolled{backdrop-filter:none;background:rgba(8,20,38,.96)}
+  .site-header.scrolled{backdrop-filter:none;background:#081426}
 }
 .hero-visual.motion-offscreen .phone-shot,
 .hero-visual.motion-offscreen .phone-glare,
