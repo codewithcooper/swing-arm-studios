@@ -79,24 +79,42 @@
     },
     {
      "@type": "Offer",
-     "name": "App or website build",
+     "name": "Website-only build",
+     "price": "499",
+     "priceCurrency": "USD",
+     "description": "A website with an optional contact form that sends email. No database, login, store, or custom backend."
+    },
+    {
+     "@type": "Offer",
+     "name": "Website-only upkeep",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "19.99",
+      "priceCurrency": "USD",
+      "unitCode": "MON"
+     },
+     "description": "Monthly upkeep for a website without a database, login, store, or custom backend."
+    },
+    {
+     "@type": "Offer",
+     "name": "App or SaaS build",
      "priceSpecification": {
       "@type": "PriceSpecification",
       "minPrice": "1999",
       "priceCurrency": "USD"
      },
-     "description": "Builds start at $1,999 in December. Exact price depends on scope."
+     "description": "App and SaaS builds start at $1,999 and are delivered in quoted milestones. Ongoing SaaS care is scoped in writing."
     },
     {
      "@type": "Offer",
-     "name": "Care plan",
+     "name": "Apple App Store and Google Play app care",
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
-      "price": "60",
+      "price": "199",
       "priceCurrency": "USD",
-      "billingDuration": "P1M"
+      "unitCode": "MON"
      },
-     "description": "Ongoing care plans start at $60 per month."
+     "description": "Monthly care to keep apps in the Apple App Store and Google Play. Includes operating system and store compliance updates, monitoring, and small fixes. New features are scoped separately."
     }
    ]
   },
@@ -162,7 +180,7 @@
      "name": "How much does an app or website cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Builds start at $1,999 for the smallest useful scoped build, an existing-build review is $300, and care starts at $60 per month. Final price and timeline depend on scope and are confirmed in writing after a scope call, before work starts. Payment, app-store, and AI costs are extra."
+      "text": "A website-only build is $499 with $19.99/month upkeep. A simple contact form that sends email can be included. No database, login, store, or custom backend. App and SaaS builds start at $1,999. Care for apps on the Apple App Store and Google Play is $199/month. Ongoing SaaS care is scoped in writing. An existing-build review is $300. Scope, final price, and timeline are agreed in writing before work starts. Payment, app-store, and AI costs are extra."
      }
     },
     {
@@ -285,6 +303,7 @@
 </div>
 </section>
 <section class="ownership-strip">
+<h2 class="sr-only">What you own and approve</h2>
 <div class="wrap ownership-grid">
 <div class="reveal"><h3>You own the app</h3><p>Code and store listings stay in your name.</p></div>
 <div class="reveal"><h3>You own the data</h3><p>Your accounts, your database, your control.</p></div>
@@ -361,7 +380,7 @@
 <article class="step reveal"><p class="step-num">01</p><h3>Review</h3><p>Tell us where the project stands. For an existing build, the $300 review gives you a clear picture and a fixed quote before any build work starts.</p></article>
 <article class="step reveal"><p class="step-num">02</p><h3>Milestones</h3><p>The work is split into quoted milestones. You approve each one, see it working, and pay for finished steps, not hours.</p></article>
 <article class="step reveal"><p class="step-num">03</p><h3>Launch</h3><p>We handle submission to both the Apple App Store and Google Play, along with launch checks and payment setup, using your own developer and business accounts. Store/developer fees are extra.</p></article>
-<article class="step reveal"><p class="step-num">04</p><h3>Care</h3><p>A care plan from $60/month keeps everything updated and supported after launch, with room to add features as customers ask.</p></article>
+<article class="step reveal"><p class="step-num">04</p><h3>Care</h3><p>Website-only upkeep is $19.99/month. Care for apps on the Apple App Store and Google Play is $199/month. Ongoing SaaS care is scoped in writing.</p></article>
 </div>
 </div>
 </section>
@@ -369,36 +388,39 @@
 <span id="offer" class="anchor-alias" aria-hidden="true"></span>
 <div class="wrap">
 <p class="eyebrow reveal"><span class="eyebrow-line"></span>Pricing</p>
-<h2 class="section-title reveal">Three ways to<br><em>launch</em></h2>
-<p class="section-intro reveal">Plain starting prices, tied to where your project stands. Your final price and timeline are confirmed in writing after a scope call, before work starts.</p>
+<h2 class="section-title reveal">Three options.<br><em>Plain prices.</em></h2>
+<p class="section-intro reveal">Choose a website, build an app or SaaS, or get care for an app that&rsquo;s already in the stores.</p>
 <div class="cards offer-cards">
 <article class="card offer-card offer-cobalt tilt reveal">
-<p class="offer-tag">New build</p>
-<h3>Start from scratch</h3>
-<p class="price">New builds <strong>from $1,999</strong></p>
-<p>We scope the smallest useful starting build and deliver it in quoted milestones you approve, under your accounts. That starting price covers that scoped first version &mdash; not every feature, integration, or future idea.</p>
-<ul class="check-list"><li>Initial scoped build</li><li>Quoted milestones</li><li>Your accounts, code, data, and customers</li><li>Apple App Store + Google Play submission</li></ul><p>Final price and timeline in writing after a short scope call, before work starts. Payment, app-store, and AI costs are extra. Submission is included; store approval is the stores&rsquo; decision.</p>
-<a class="card-link" href="#contact">Start the conversation &rarr;</a>
+<p class="offer-tag">Build + upkeep</p>
+<h3>Website only</h3>
+<p class="price"><strong>$499</strong> to build<br><strong>$19.99/month</strong> upkeep</p>
+<p>A simple website that makes it easy for customers to find you and get in touch.</p>
+<ul class="check-list"><li>A simple contact form that sends email can be included</li><li>No database, login, store, or custom backend</li></ul>
+<a class="card-link" href="#contact">Plan my website &rarr;</a>
 </article>
 <article class="card offer-card offer-featured tilt reveal">
-<p class="offer-tag tag-coral">Most asked for</p>
-<h3>Finish what you started</h3>
-<p class="price">Existing-build review: <strong>$300</strong></p>
-<p>For prototypes, stalled builds, and AI-built apps. The $300 review tells you what works, what is broken, and what it takes to launch, then gives you a fixed quote for the finish. No open-ended rescue bills.</p>
-<ul class="check-list"><li>What works, what is broken</li><li>What launch requires</li><li>Fixed quote to finish</li><li>No open-ended bills</li></ul>
-<a class="card-link" href="#contact">Get the review &rarr;</a>
+<p class="offer-tag tag-coral">New build</p>
+<h3>Apps and SaaS</h3>
+<p class="price">Builds start at <strong>$1,999</strong></p>
+<p>We scope the smallest useful first version and deliver it in milestones you approve.</p>
+<ul class="check-list"><li>Quoted milestones</li><li>Your accounts, code, data, and customers</li><li>Apple App Store and Google Play submission for store apps</li></ul>
+<p>Ongoing SaaS care is scoped in writing.</p>
+<a class="card-link" href="#contact">Start the conversation &rarr;</a>
 </article>
 <article class="card offer-card offer-teal tilt reveal">
 <p class="offer-tag">After launch</p>
-<h3>Stay looked after</h3>
-<p class="price">Care plans from <strong>$60/month</strong></p>
-<p>After launch, care from $60/month keeps your site and app updated, fixed, and improving, so small issues never turn into another stalled project. Exact coverage is agreed in writing.</p>
-<ul class="check-list"><li>Updates and fixes</li><li>Support after launch</li><li>Room to keep growing</li><li>Coverage agreed in writing</li></ul>
+<h3>Store app care</h3>
+<p class="price"><strong>$199/month</strong></p>
+<p>Keep your app in the Apple App Store and Google Play.</p>
+<ul class="check-list"><li>Operating system updates</li><li>Store compliance updates</li><li>Monitoring</li><li>Small fixes</li></ul>
+<p>Not unlimited new features — new features are scoped separately.</p>
 <a class="card-link" href="#contact">Ask about care &rarr;</a>
 </article>
 </div>
 <p class="ownership reveal">You own the app, the data, and the customers. Accounts, code, and store listings stay in your name, not the studio's.</p>
-<p class="price-note reveal">Starting prices: builds from $1,999, existing-build review $300, care from $60/month. No work starts until scope, final price, and timeline are agreed in writing.</p>
+<p class="price-note reveal">Website only: $499 to build and $19.99/month upkeep. Apps and SaaS: builds from $1,999. Apple App Store and Google Play app care: $199/month. Scope, final price, and timeline are agreed in writing before work starts.</p>
+<p class="price-note reveal">Already have a build? The $300 existing-build review gives you a clear path to launch and a fixed quote to finish.</p>
 
 </div>
 </section>
@@ -419,9 +441,9 @@
 <a class="seo-card" href="small-business-websites/"><h3>Websites that can grow into apps</h3><p>A custom small business website built so accounts, booking, and app features can come later.</p><span>Plan my website</span></a>
 <a class="seo-card" href="app-developer-fort-myers/"><h3>App developer in Fort Myers</h3><p>Southwest Florida based, remote friendly. Meet locally or work together from anywhere.</p><span>Work with a local builder</span></a>
 <a class="seo-card" href="kajabi-and-ministry-apps/"><h3>Kajabi and ministry tools</h3><p>Course setup, ministry apps and practical content workflows built around the people using them.</p><span>Explore ministry and Kajabi services</span></a>
-<a class="seo-card" href="app-maintenance-and-care/"><h3>App and website maintenance</h3><p>Keep a launched product healthy with updates, fixes and a clear care plan starting at $60 per month.</p><span>See ongoing care</span></a>
+<a class="seo-card" href="app-maintenance-and-care/"><h3>App and website maintenance</h3><p>Website-only upkeep is $19.99/month. Care for apps on the Apple App Store and Google Play is $199/month.</p><span>See ongoing care</span></a>
 </div></div></section>
-<section id="faq" class="section section-ink seo-faq"><div class="wrap"><p class="eyebrow">Questions, answered straight</p><h2>Before you reach out.</h2><details><summary>What does Swing Arm Studios build?</summary><p>Brian Cooper helps small businesses and founders finish stalled or AI-built apps or build the first version, plus custom websites that can grow into apps, through launch and ongoing care. You own the code, accounts, data, and customers.</p></details><details><summary>Can you finish an app someone else started?</summary><p>Yes. Start with the $300 existing-build review: what works, what is broken, what launch requires, and a fixed quote to finish. Sometimes finishing the current build is right, and sometimes a rebuild is the honest recommendation.</p></details><details><summary>How much does an app or website cost?</summary><p>Builds start at $1,999 for the smallest useful scoped build, an existing-build review is $300, and care starts at $60 per month. Final price and timeline depend on scope and are confirmed in writing after a scope call, before work starts. Payment, app-store, and AI costs are extra.</p></details><details><summary>Do you work with clients outside Fort Myers?</summary><p>Yes. Swing Arm Studios is based in Fort Myers in Southwest Florida and works remotely with clients elsewhere. Local clients can meet in person, and remote clients get the same process by video and shared previews.</p></details><details><summary>What proof is there that this ships?</summary><p>Project 3|26 is a live subscription SaaS on the Apple App Store and Google Play with paying subscribers. Dawn Conwell Studios is a live app and online store: its iOS app launched December 10, 2026, with Google Play in progress. Firstsong is a live publishing house website. InSeason heads to a January 2027 pilot.</p></details></div></section>
+<section id="faq" class="section section-ink seo-faq"><div class="wrap"><p class="eyebrow">Questions, answered straight</p><h2>Before you reach out.</h2><details><summary>What does Swing Arm Studios build?</summary><p>Brian Cooper helps small businesses and founders finish stalled or AI-built apps or build the first version, plus custom websites that can grow into apps, through launch and ongoing care. You own the code, accounts, data, and customers.</p></details><details><summary>Can you finish an app someone else started?</summary><p>Yes. Start with the $300 existing-build review: what works, what is broken, what launch requires, and a fixed quote to finish. Sometimes finishing the current build is right, and sometimes a rebuild is the honest recommendation.</p></details><details><summary>How much does an app or website cost?</summary><p>A website-only build is $499 with $19.99/month upkeep. A simple contact form that sends email can be included. No database, login, store, or custom backend. App and SaaS builds start at $1,999. Care for apps on the Apple App Store and Google Play is $199/month. Ongoing SaaS care is scoped in writing. An existing-build review is $300. Scope, final price, and timeline are agreed in writing before work starts. Payment, app-store, and AI costs are extra.</p></details><details><summary>Do you work with clients outside Fort Myers?</summary><p>Yes. Swing Arm Studios is based in Fort Myers in Southwest Florida and works remotely with clients elsewhere. Local clients can meet in person, and remote clients get the same process by video and shared previews.</p></details><details><summary>What proof is there that this ships?</summary><p>Project 3|26 is a live subscription SaaS on the Apple App Store and Google Play with paying subscribers. Dawn Conwell Studios is a live app and online store: its iOS app launched December 10, 2026, with Google Play in progress. Firstsong is a live publishing house website. InSeason heads to a January 2027 pilot.</p></details></div></section>
 <section id="contact" class="section section-contact">
 <div class="contact-bg" aria-hidden="true"><div class="blob blob-teal"></div><div class="blob blob-coral"></div></div>
 <div class="wrap contact-inner reveal">
