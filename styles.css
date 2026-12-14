@@ -1161,3 +1161,17 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.hero-visual .phone{animation:none!important}}
 
 
+
+
+/* Approved Dec 14 Live Work logo grid. Keep two columns on every viewport. */
+#proof .live-logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:40px;margin-top:56px}
+#proof .live-logo-item{min-width:0;text-align:center}
+#proof .live-logo-card{display:flex;align-items:center;justify-content:center;aspect-ratio:1.3/1;width:100%;overflow:hidden;border-radius:28px;padding:5%;box-sizing:border-box;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+#proof .live-logo-card--light{background:#f8faf9}
+#proof .live-logo-card--navy{background:#061827}
+#proof .live-logo-card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#proof .live-logo-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(0,0,0,.2)}
+#proof .live-logo-card:focus-visible{outline:3px solid #f58b32;outline-offset:5px}
+#proof .live-logo-label{margin:18px 0 0;color:#fff;font-size:clamp(1rem,2.4vw,1.8rem);font-weight:800;line-height:1.3}
+@media(max-width:760px){#proof .live-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:36px}#proof .live-logo-card{border-radius:18px;padding:4%}#proof .live-logo-label{margin-top:12px;font-size:clamp(.9rem,4vw,1.3rem)}}
+@media(prefers-reduced-motion:reduce){#proof .live-logo-card{transition:none}}
