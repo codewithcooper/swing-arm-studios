@@ -16,7 +16,7 @@
 - InSeason (co-built pilot): in development for a January 2027 soccer pilot; not launched. https://www.inseasonathlete.com/
 
 ## Pricing
-- Website only: $499 to build and $49/month upkeep. A simple contact form that sends email can be included. No database, login, store, or custom backend.
+- Website only: $499 to build and $29/month basic upkeep. A simple contact form that sends email can be included. No database, login, store, or custom backend in the basic price. Upgrades like giving, a store, login, database/custom backend, or regular content updates are available, quoted first, and the monthly goes up with the features added.
 - Apps and SaaS: builds start at $1,999 in quoted milestones. You own the accounts, code, data, and customers. Store app builds include Apple App Store and Google Play submission. Payment, app-store, and AI costs are extra. Ongoing SaaS care is scoped in writing.
 - Store app care: $199/month. Keep your app in the Apple App Store and Google Play with operating system and store compliance updates, monitoring, and small fixes. New features are scoped separately.
 - Existing-build review: $300 for what works, what is broken, what launch requires, and a fixed quote to finish.
