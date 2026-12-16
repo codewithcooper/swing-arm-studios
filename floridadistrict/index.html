@@ -401,6 +401,42 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  .wizard a.btn,.continue,.back,.framebar .back,.site-language-button,.language-option,.tier .pick{transition:none!important}
  .wizard a.btn:hover,.continue:hover,.language-option:hover{transform:none!important}
 }
+/* Consistent responsive media and navigation for every sample page. */
+.sample-site .video{position:relative;display:block;width:100%;max-width:100%;height:auto;min-height:0;aspect-ratio:16/9;padding:0;overflow:hidden;background:#081a2e}
+.sample-site .video>iframe,.sample-site .video iframe,.sample-site .video>#ytPlay{
+ position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;border:0;border-radius:0
+}
+.sample-site .video>#ytPlay{display:flex;overflow:hidden;isolation:isolate}
+.sample-site .video>#ytPlay>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;opacity:.78}
+.sample-site .video>#ytPlay .play-mark{position:absolute;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;flex:none;margin:0}
+.sample-site .sermon-player,.sample-site .sermon-player .video{max-width:100%;min-width:0}
+.sample-site .sermon-player .video{margin:0}
+.sample-site img.photo,.sample-site img.hero-photo,.sample-site img.profile-photo{max-width:100%;object-fit:cover}
+.sample-site .bar,.sample-site header nav,.sample-site .nav-scroll{min-width:0;max-width:100%}
+.sample-site .nav-scroll{overflow:hidden}
+.sample-site .page-nav,.sample-site .section-nav{min-width:0;max-width:100%;width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding-inline:1rem}
+.sample-site .page-nav button,.sample-site .section-nav a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.sample-site .nav-scroll::after{content:"";position:absolute;right:0;top:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(to right,transparent,#05080d 92%);opacity:.88}
+.sample-site .nav-more{display:none!important}
+@media(max-width:1080px){
+ .sample-site .bar{grid-template-columns:minmax(0,1fr) auto}
+ .sample-site .nav-scroll{grid-column:1/-1;width:100%;padding-right:4px}
+ .sample-site .page-nav,.sample-site .section-nav{display:flex;flex:1 1 auto}
+ .sample-site .lang-switch{max-width:100%}
+}
+@media(max-width:700px){
+ .sample-site{max-width:100%;overflow-wrap:break-word}
+ .sample-site .bar{gap:.4rem .6rem;padding:.48rem .65rem .56rem}
+ .sample-site .logo{min-width:0;max-width:100%}
+ .sample-site .page-nav button,.sample-site .section-nav a{font-size:.82rem;padding:.52rem .72rem}
+ .sample-site .video{border-radius:18px;margin-top:1.15rem;box-shadow:none}
+ .sample-site #ytPlay{padding:1rem}
+ .sample-site .video>#ytPlay .play-mark{width:50px;height:50px}
+ .sample-site #ytPlay strong{max-width:90%;overflow-wrap:anywhere}
+ .sample-site .sermon-player{padding:.9rem;border-radius:19px}
+ .sample-site main.paged>.page-head .wrap{padding-top:1.4rem;padding-bottom:1.15rem}
+ .sample-site .page-title{overflow-wrap:anywhere}
+}
 </style></head><body>
 <div id="languageVeil" class="language-veil" hidden>
  <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle" aria-describedby="languageIntro languageNote" tabindex="-1">
