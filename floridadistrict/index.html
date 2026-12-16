@@ -584,6 +584,21 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  body[data-current="tier"] #continue{width:100%;min-height:48px;font-size:1rem;padding:.6rem 1rem}
  body[data-current="tier"] #continue:disabled{opacity:.55;cursor:not-allowed}
 }
+@media(max-width:400px){
+ body[data-current="tier"] .wizard{padding-top:.35rem}
+ body[data-current="tier"] .track{margin-bottom:.2rem}
+ body[data-current="tier"] [data-screen="tier"]>h1{font-size:1.48rem;margin:.15rem 0 .2rem}
+ body[data-current="tier"] [data-screen="tier"]>.sub{font-size:.76rem;line-height:1.17;margin-bottom:.35rem}
+ body[data-current="tier"] .tiers{gap:.24rem}
+ body[data-current="tier"] .tier{padding:.4rem .65rem}
+ body[data-current="tier"] .tier[aria-pressed="true"]{padding:calc(.4rem - 1px) calc(.65rem - 1px)}
+ body[data-current="tier"] .tier .name{font-size:1.03rem}
+ body[data-current="tier"] .tier .starting{font-size:.76rem;margin-top:.1rem}
+ body[data-current="tier"] .tier-short{font-size:.73rem;line-height:1.13;margin-top:.1rem}
+ body[data-current="tier"] .tier-extra{margin-top:0}
+ body[data-current="tier"] .tier-extra summary{min-height:25px;padding:.1rem .3rem}
+}
+
 </style></head><body>
 <div id="languageVeil" class="language-veil" hidden>
  <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle" aria-describedby="languageIntro languageNote" tabindex="-1">
