@@ -1220,7 +1220,13 @@ function districtOrderSummary(){
  if(custom){
   lines.push("Custom selections: "+(c.customItems.length?c.customItems.map(x=>labels[x][0]).join(", "):"None selected"));
   lines.push("Custom details: "+(details||"None"));
-  const known=p.lines.filter(x=>x.key!=="custom").map(x=>x.key+": "+(x.upfront?money(x.upfront)+" one time, ":"")+(x.monthly?money(x.monthly)+"/month":x.yearly?money(x.yearly)+"/year":"included"));
+  const known=p.lines.filter(x=>x.key!=="custom").map(x=>{
+   const charges=[];
+   if(x.upfront)charges.push(money(x.upfront)+" one time");
+   if(x.monthly)charges.push(money(x.monthly)+"/month");
+   if(x.yearly)charges.push(money(x.yearly)+"/year");
+   return x.key+": "+(charges.length?charges.join(" + "):"Included in selected Custom scope");
+  });
   if(known.length)lines.push("Known add-ons: "+known.join("; "));
  }
  lines.push("", "TERMS",DISTRICT_TERMS,"", "This is an inquiry, not a finalized booking or written quote.");
