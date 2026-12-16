@@ -507,6 +507,42 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
 .district-contact-dialog :focus-visible{outline:3px solid #ec853e;outline-offset:3px}
 @media(max-width:520px){.district-contact-fields{grid-template-columns:1fr}.district-contact-shell{padding:20px}.district-contact-summary{max-height:120px}.district-contact-actions{position:sticky;bottom:0;background:#fffdfa;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-bottom:-8px}.district-contact-actions button{flex-basis:120px}}
 @media(prefers-reduced-motion:reduce){.district-contact-dialog{transition:none;transform:none}}
+
+/* The tap-to-play poster exactly fills the narrow sermon frame, unlike the browser-owned YouTube preview. */
+.sample-site .sermon-demo-play{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#081a2e;cursor:pointer;overflow:hidden}
+.sample-site .sermon-demo-play img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.sample-site .sermon-demo-play::after{content:"";position:absolute;inset:0;background:#06182c44}
+.sample-site .sermon-demo-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#fff;background:#2070b3;font:800 1.2rem Inter,system-ui,sans-serif;box-shadow:0 10px 30px #0009}
+.sample-site .sermon-demo-play:focus-visible{outline:3px solid #7dbce9;outline-offset:-4px}
+/* District-wide interactive elevation tokens. Intentional secondary and demo states. */
+:root{--district-primary-shadow:0 12px 30px -18px rgba(11,42,71,.72);--district-primary-shadow-hover:0 16px 34px -17px rgba(11,42,71,.78);--district-secondary-shadow:0 7px 18px -15px #172e46;--district-secondary-shadow-hover:0 11px 25px -17px #172e46}
+.wizard .btn,.wizard .continue,.wizard .tier .pick,.district-contact-send,.sample-site .btn:not(:disabled){box-shadow:var(--district-primary-shadow)}
+.wizard .btn:hover,.wizard .continue:hover,.district-contact-send:not(:disabled):hover,.sample-site .btn:not(:disabled):hover{box-shadow:var(--district-primary-shadow-hover)}
+.wizard .back,.framebar .back,.site-language-button,.language-option,.district-contact-cancel,.district-contact-close,.sample-site .page-nav button,.sample-site .lang-switch button,.sample-site .page-menu button{box-shadow:var(--district-secondary-shadow)}
+.wizard .back:hover,.framebar .back:hover,.site-language-button:hover,.language-option:hover,.district-contact-cancel:hover,.district-contact-close:hover,.sample-site .page-nav button:hover,.sample-site .page-menu button:hover{box-shadow:var(--district-secondary-shadow-hover)}
+.wizard .btn,.wizard .continue,.wizard .back,.district-contact-send,.district-contact-cancel,.district-contact-close,.sample-site .btn,.sample-site .page-nav button,.sample-site .lang-switch button{transition:box-shadow .2s ease,background-color .2s ease,transform .2s ease}
+.wizard .btn:active,.wizard .continue:active,.district-contact-send:active,.sample-site .btn:active{transform:translateY(1px)}
+.wizard .back:active,.district-contact-cancel:active,.language-option:active{transform:translateY(1px)}
+.district-contact-send:focus-visible,.district-contact-cancel:focus-visible,.district-contact-close:focus-visible,.sample-site button:focus-visible,.sample-site a.btn:focus-visible{outline:3px solid #ef8e45;outline-offset:3px}
+.sample-site .btn:disabled,.sample-site button.btn:disabled{opacity:.78;box-shadow:inset 0 0 0 1px #ffffff3d,0 4px 12px -10px #0b2a47;cursor:not-allowed}
+@media(max-width:700px){
+ .sample-site #sermonPlayer{width:calc(100% + 2.2rem);max-width:none;margin-left:-1.1rem;margin-right:-1.1rem;padding:1rem 0 1.25rem;border-radius:0}
+ .sample-site #sermonPlayer>h3,.sample-site #sermonPlayer>.sermon-player-meta,.sample-site #sermonPlayer>.note,.sample-site #sermonPlayer>p{margin-left:1rem;margin-right:1rem}
+ .sample-site #sermonPlayer #sermonVideo{display:block;width:100%;max-width:none;aspect-ratio:16/9;height:auto;min-height:0;margin:0;border:0;border-radius:0;background:#081a2e;overflow:hidden;position:relative}
+ .sample-site #sermonPlayer #sermonVideo iframe,.sample-site #ytBox iframe{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0}
+ .sample-site #ytBox{display:block;width:100%;aspect-ratio:16/9;min-height:0;position:relative}
+ .sample-site #ytBox>#ytPlay{display:flex;position:absolute;inset:0;width:100%;height:100%;padding:1rem;overflow:hidden}
+ .sample-site #ytBox>#ytPlay>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-width:none}
+ .sample-site #ytBox>#ytPlay .play-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+}
+/* Narrow landscape: the player takes the useful width; the native YouTube fullscreen button remains available. */
+@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ .sample-site #sermonPlayer{width:100%;margin:1rem 0;padding:1rem;border-radius:18px}
+ .sample-site #sermonPlayer #sermonVideo,.sample-site #ytBox{width:100%;max-width:100%;aspect-ratio:16/9;height:auto;max-height:none}
+ .sample-site #sermonPlayer #sermonVideo iframe,.sample-site #ytBox iframe{position:absolute;inset:0;width:100%;height:100%}
+ .sample-site #sermonPlayer>.note{margin-top:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.wizard .btn,.wizard .continue,.wizard .back,.district-contact-send,.district-contact-cancel,.district-contact-close,.sample-site .btn,.sample-site .page-nav button,.sample-site .lang-switch button{transition:none!important;transform:none!important}}
 </style></head><body>
 <div id="languageVeil" class="language-veil" hidden>
  <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle" aria-describedby="languageIntro languageNote" tabindex="-1">
@@ -1468,8 +1504,15 @@ function setLanguage(next){
  localizeSampleExtras(root,lang);
  }
 applyConfig();setLanguage("en");
+function demoSermonIframe(){
+ return '<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/ZQ1r9mlJOsw?rel=0" title="Example sermon: Fruit Check, Self-Control, Pastor Brian Cooper, Villas Church" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+}
+function narrowDemoPlayer(){return window.matchMedia("(max-width:700px), (orientation:landscape) and (max-height:500px) and (max-width:1000px)").matches}
+function sermonDemoPoster(){
+ return '<button type="button" class="sermon-demo-play" aria-label="Play example sermon video"><img src="/floridadistrict/assets/worship.jpg" alt="" decoding="async"><span class="sermon-demo-play-icon" aria-hidden="true">▶</span></button>';
+}
 root.querySelector("#ytPlay")?.addEventListener("click",()=>{
- root.querySelector("#ytBox").innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/ZQ1r9mlJOsw?rel=0" title="Example sermon: Fruit Check, Self-Control, Pastor Brian Cooper, Villas Church" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ root.querySelector("#ytBox").innerHTML=demoSermonIframe();
 });
 root.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{if(availableLanguages.includes(b.dataset.lang)){setLanguage(b.dataset.lang);rememberLanguage(b.dataset.lang,false)}}));
 
@@ -1490,7 +1533,10 @@ root.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
   root.querySelector("#sermonPlayerTitle").textContent=c.querySelector("h3").textContent;
   root.querySelector("#sermonPlayerMeta").textContent=c.querySelector(".sermon-series").textContent+" · "+c.querySelector("small").textContent;
   player.hidden=false;
-  root.querySelector("#sermonVideo").innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/ZQ1r9mlJOsw?rel=0" title="Example sermon: Fruit Check, Self-Control, Pastor Brian Cooper, Villas Church" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  const video=root.querySelector("#sermonVideo");
+  video.innerHTML=narrowDemoPlayer()?sermonDemoPoster():demoSermonIframe();
+  const preview=video.querySelector(".sermon-demo-play");
+  if(preview)preview.addEventListener("click",()=>{video.innerHTML=demoSermonIframe()},{once:true});
   player.scrollIntoView({block:"start"});
  }));
 })();
