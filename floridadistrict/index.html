@@ -1519,26 +1519,13 @@ function demoSermonIframe(){
 }
 function narrowDemoPlayer(){return window.matchMedia("(max-width:700px), (orientation:landscape) and (max-height:500px) and (max-width:1000px)").matches}
 function sermonDemoPoster(){
- return '<a class="sermon-demo-play" href="https://www.youtube.com/watch?v=ZQ1r9mlJOsw" target="_blank" rel="noopener noreferrer" aria-label="Watch this example on YouTube"><img src="/floridadistrict/assets/worship.jpg" alt="" decoding="async"><span class="sermon-demo-play-icon" aria-hidden="true">▶</span></a>';
+ return '<button type="button" class="sermon-demo-play" aria-label="Play example sermon inline"><img src="/floridadistrict/assets/worship.jpg" alt="" decoding="async"><span class="sermon-demo-play-icon" aria-hidden="true">▶</span></button>';
 }
-const watchPreview=root.querySelector("#ytPlay");
-if(narrowDemoPlayer()&&watchPreview){
- // Mobile Safari / Chrome may refuse third-party iframe playback even when sized correctly.
- // A genuine link opens YouTube (or the installed YouTube app) through a user tap.
- const link=document.createElement("a");
- link.id="ytPlay";link.className="mobile-direct-watch";
- link.href="https://www.youtube.com/watch?v=ZQ1r9mlJOsw";
- link.target="_blank";link.rel="noopener noreferrer";
- link.setAttribute("aria-label","Watch this example on YouTube");
- link.innerHTML=watchPreview.innerHTML;
- watchPreview.replaceWith(link);
- const inline=document.createElement("button");
- inline.type="button";inline.className="mobile-inline-play";
- inline.dataset.i18n="ytPlay";inline.textContent=copy[previewLocale].ytPlay;
- root.querySelector("#ytBox").insertAdjacentElement("afterend",inline);
- inline.addEventListener("click",()=>{root.querySelector("#ytBox").innerHTML=demoSermonIframe();inline.remove()});
-}else watchPreview?.addEventListener("click",()=>{
- root.querySelector("#ytBox").innerHTML=demoSermonIframe();
+// Primary play action stays on this page; the translated YouTube link below is secondary.
+root.querySelector("#ytPlay")?.addEventListener("click",()=>{
+ const box=root.querySelector("#ytBox");
+ if(box.querySelector("iframe"))return;
+ box.innerHTML=demoSermonIframe();
 });
 root.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{if(availableLanguages.includes(b.dataset.lang)){setLanguage(b.dataset.lang);rememberLanguage(b.dataset.lang,false)}}));
 
@@ -1560,15 +1547,12 @@ root.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
   root.querySelector("#sermonPlayerMeta").textContent=c.querySelector(".sermon-series").textContent+" · "+c.querySelector("small").textContent;
   player.hidden=false;
   const video=root.querySelector("#sermonVideo");
-  root.querySelector(".sermon-inline-play")?.remove();
   video.innerHTML=narrowDemoPlayer()?sermonDemoPoster():demoSermonIframe();
-  if(video.querySelector(".sermon-demo-play")){
-   const inline=document.createElement("button");
-   inline.type="button";inline.className="mobile-inline-play sermon-inline-play";
-   inline.dataset.i18n="ytPlay";inline.textContent=copy[previewLocale].ytPlay;
-   video.insertAdjacentElement("afterend",inline);
-   inline.addEventListener("click",()=>{video.innerHTML=demoSermonIframe();inline.remove()});
-  }
+  // The poster is a real button, so touch and keyboard activation both load inline.
+  video.querySelector(".sermon-demo-play")?.addEventListener("click",()=>{
+   if(video.querySelector("iframe"))return;
+   video.innerHTML=demoSermonIframe();
+  },{once:true});
   player.scrollIntoView({block:"start"});
  }));
 })();
