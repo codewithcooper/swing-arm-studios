@@ -553,6 +553,37 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  .sample-site #sermonPlayer>.note{margin-top:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.wizard .btn,.wizard .continue,.wizard .back,.district-contact-send,.district-contact-cancel,.district-contact-close,.sample-site .btn,.sample-site .page-nav button,.sample-site .lang-switch button{transition:none!important;transform:none!important}}
+
+/* Compact mobile package picker: all three decisions precede the fixed action bar. */
+.tier-short,.tier-extra{display:none}
+@media(max-width:700px){
+ body[data-current="tier"] .wizard{padding: .6rem 1rem calc(98px + env(safe-area-inset-bottom,0px));min-height:0}
+ body[data-current="tier"] .progress{font-size:.7rem;margin-bottom:.2rem;line-height:1.1}
+ body[data-current="tier"] .track{height:3px;margin-bottom:.35rem}
+ body[data-current="tier"] [data-screen="tier"]>.eyebrow{display:none}
+ body[data-current="tier"] [data-screen="tier"]>h1{font-size:clamp(1.55rem,5.7vw,1.85rem);line-height:1.08;margin:.25rem 0 .38rem}
+ body[data-current="tier"] [data-screen="tier"]>.sub{font-size:.82rem;line-height:1.3;margin:0 0 .6rem}
+ body[data-current="tier"] #districtIntro{display:none!important}
+ body[data-current="tier"] .tiers{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+ body[data-current="tier"] .tier-slot{min-width:0;display:block}
+ body[data-current="tier"] .tier{min-width:0;width:100%;padding:.6rem .85rem;border-radius:14px;box-shadow:var(--district-secondary-shadow);gap:.08rem}
+ body[data-current="tier"] .tier[aria-pressed="true"]{padding:calc(.6rem - 1px) calc(.85rem - 1px);box-shadow:var(--district-primary-shadow)}
+ body[data-current="tier"] .tier .name{font-size:1.1rem;line-height:1.1}
+ body[data-current="tier"] .tier .line,body[data-current="tier"] .tier ul,body[data-current="tier"] .tier .pick{display:none}
+ body[data-current="tier"] .tier .starting{font-size:.85rem;line-height:1.16;margin:.15rem 0 0}
+ body[data-current="tier"] .tier-short{display:block;color:var(--muted);font-size:.78rem;line-height:1.22;margin-top:.18rem;overflow-wrap:break-word}
+ body[data-current="tier"] .tier-extra{display:block;margin:.08rem .45rem 0;color:var(--muted);font-size:.78rem}
+ body[data-current="tier"] .tier-extra summary{list-style:revert;min-height:28px;display:list-item;padding:.2rem .3rem;cursor:pointer;font-size:.76rem;font-weight:750;color:var(--orange2)}
+ body[data-current="tier"] .tier-extra summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+ body[data-current="tier"] .tier-extra ul{margin:.35rem 0 .6rem;padding-left:1.3rem;line-height:1.35}
+ body[data-current="tier"] .tier-extra li{margin:.3rem 0}
+ body[data-current="tier"] .customEntry{font-size:.78rem;line-height:1.2;margin:.45rem 0 .6rem}
+ body[data-current="tier"] #customEntry{font-size:.78rem;min-height:32px}
+ body[data-current="tier"] #navrow{position:fixed;bottom:0;left:0;right:0;z-index:45;display:flex;align-items:center;gap:.5rem;justify-content:center;margin:0;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -12px 30px -28px #081a2e}
+ body[data-current="tier"] #navrow .back,body[data-current="tier"] #navrow .spacer,body[data-current="tier"] #navrow .running{display:none!important}
+ body[data-current="tier"] #continue{width:100%;min-height:48px;font-size:1rem;padding:.6rem 1rem}
+ body[data-current="tier"] #continue:disabled{opacity:.55;cursor:not-allowed}
+}
 </style></head><body>
 <div id="languageVeil" class="language-veil" hidden>
  <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle" aria-describedby="languageIntro languageNote" tabindex="-1">
@@ -898,6 +929,31 @@ const DISTRICT_COPY={"es":{"Welcome. Choose your language.":"Bienvenidos. Elige 
 // Track text nodes, not element innerHTML, to preserve controls and selections.
 let previewLocale="en";
 const originalText=new WeakMap(),originalAttributes=new WeakMap();
+const tierCompactText={
+ en:{core:"A welcoming website, visits, contact and giving links.",standard:"Core plus sermons, events, staff and an editing dashboard.",premium:"Standard plus livestream, guest follow-up and integrations.",more:"Full package details",less:"Hide package details"},
+ es:{core:"Sitio de bienvenida, visitas, contacto y enlaces para donar.",standard:"Core más mensajes, eventos, equipo y panel de edición.",premium:"Standard más transmisiones, seguimiento e integraciones.",more:"Ver todos los detalles",less:"Ocultar detalles"},
+ ht:{core:"Yon sit akèy, vizit, kontak ak lyen pou bay.",standard:"Core plis mesaj, evènman, ekip ak zouti pou modifye sit la.",premium:"Standard plis difizyon an dirèk, swivi vizitè ak koneksyon.",more:"Gade tout detay yo",less:"Kache detay yo"}
+};
+document.querySelectorAll(".tiers>.tier").forEach(button=>{
+ const slot=document.createElement("div");slot.className="tier-slot";
+ button.parentNode.insertBefore(slot,button);slot.append(button);
+ const short=document.createElement("span");short.className="tier-short";button.querySelector(".starting").insertAdjacentElement("afterend",short);
+ const details=document.createElement("details");details.className="tier-extra";
+ const summary=document.createElement("summary");details.append(summary);
+ const full=button.querySelector("ul").cloneNode(true);details.append(full);slot.append(details);
+ details.addEventListener("toggle",()=>syncTierMobileCopy(previewLocale));
+});
+function syncTierMobileCopy(lang){
+ const t=tierCompactText[lang]||tierCompactText.en;
+ document.querySelectorAll(".tier-slot").forEach(slot=>{
+  const button=slot.querySelector(".tier");
+  const short=slot.querySelector(".tier-short"),details=slot.querySelector("details"),summary=details.querySelector("summary");
+  if(short.textContent!==t[button.dataset.tier])short.textContent=t[button.dataset.tier];
+  const label=details.open?t.less:t.more;
+  if(summary.textContent!==label)summary.textContent=label;
+ });
+}
+
 function translatePhrase(english,lang){
  if(lang==="en")return english;
  const trim=english.trim().replace(/\s+/g," ");
@@ -920,6 +976,7 @@ function translatePhrase(english,lang){
 }
 function localizePreview(lang){
  previewLocale=lang;
+ syncTierMobileCopy(lang);
  if(document.body.dataset.current!=="sample")document.documentElement.lang=lang;
  const root=document.body;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -1358,7 +1415,8 @@ function go(next){
  document.getElementById("stepLabel").textContent=screen==="tier"?"Step 1":"Step "+(i+1)+" of "+steps.length;
  document.getElementById("stepName").textContent=screenNames[screen];
  document.getElementById("trackFill").style.width=((i+1)/steps.length*100)+"%";
- document.getElementById("navrow").hidden=screen==="tier"||screen==="sample";
+ document.getElementById("navrow").hidden=screen==="sample"||(screen==="tier"&&!window.matchMedia("(max-width:700px)").matches);
+ document.getElementById("continue").disabled=screen==="tier"&&!picked;
  document.getElementById("continue").hidden=screen==="summary"||screen==="sample";
  document.getElementById("show").hidden=screen!=="summary";
  document.getElementById("running").hidden=screen==="summary"||screen==="sample";
@@ -1371,7 +1429,9 @@ function go(next){
  if(screen==="sample")document.getElementById("sampleBack").focus({preventScroll:true});
 }
 document.querySelectorAll("[data-tier]").forEach(b=>b.addEventListener("click",()=>{
- path="package";tier=b.dataset.tier;picked=true;go("language");
+ path="package";tier=b.dataset.tier;picked=true;
+ if(window.matchMedia("(max-width:700px)").matches)go("tier");
+ else go("language");
 }));
 document.getElementById("customEntry").addEventListener("click",()=>{
  path="custom";picked=true;go("customItems");
