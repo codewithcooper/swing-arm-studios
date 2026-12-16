@@ -344,7 +344,7 @@ label.choice strong{font-size:1.08rem}
 <div class="eyebrow" id="tierEyebrow">Church websites</div>
 <h1 tabindex="-1">Pick a package. <em>Then see it.</em></h1>
 <p class="sub">Three ready-made packages. Each one includes the one before it, so there is no long menu to sort through. Every one is a really good mobile website, built to work beautifully on a phone.</p>
-<p class="small" id="districtIntro" hidden>A Swing Arm Studios offer for Florida District churches, not a district program or district endorsement. No build fee, month to month, first month due at booking. Leave anytime with nothing more owed. After 12 months paid, the site is yours to take with you.</p>
+<p class="small" id="districtIntro" hidden>A Swing Arm Studios offer for Florida District churches, not a district program or district endorsement. No build fee, month to month, first month due at booking. Leave anytime with nothing more owed. The website, hosting, and care are provided by Swing Arm Studios while your subscription is active; if you cancel, the site comes down. Your domain and your church content remain yours.</p>
 <div class="tiers">
 <button type="button" class="tier" data-tier="core" aria-pressed="false">
 <span class="name">Core</span><span class="line">The basic front door, done right</span>
@@ -452,7 +452,7 @@ label.choice strong{font-size:1.08rem}
 <label class="choice"><input type="radio" name="appAddon" value="yes"><span><strong id="appTitle">Custom church app for iPhone and Android</strong><span id="appCarries"></span><span class="price" id="appPrice">Its own cost: +$499 upfront · +$249/month store care</span></span></label>
 <div class="district"><strong>Built for your church.</strong> 
 <span id="appBuiltText">Custom built, not cookie cutter: your name, logo and colors in both stores, Give button to your provider, push, listing set up with your written permission in the agreement, and store care.</span></div>
-<p class="small"><span id="appScopeText">Custom built, with sane scope</span> with limited push notifications and support. Store approval is Apple’s and Google’s decision, so nobody honest can guarantee it. Member login, custom database, donor records, in-app checkout and custom Planning Center API are Custom, quoted first. Month to month, first month due at booking, and you can leave anytime with nothing more owed. The site is yours to take with you once 12 months are paid; until then it stays with Swing Arm Studios.<span id="appDistrictNote" hidden> Florida District churches only.</span></p>
+<p class="small"><span id="appScopeText">Custom built, with sane scope</span> with limited push notifications and support. Store approval is Apple’s and Google’s decision, so nobody honest can guarantee it. Member login, custom database, donor records, in-app checkout and custom Planning Center API are Custom, quoted first. Month to month, first month due at booking, and you can leave anytime with nothing more owed. The website, hosting, and care are provided by Swing Arm Studios while your subscription is active; if you cancel, the site comes down. Your domain and your church content remain yours.<span id="appDistrictNote" hidden> Florida District churches only.</span></p>
 </section>
 
 <section data-screen="summary" class="narrow" hidden>
@@ -473,7 +473,7 @@ Premium uses what your church already has: public Planning Center Church Center 
 <div class="district"><strong>About giving.</strong><br>
 Core includes a Give button linking to the church's existing provider, such as Tithe.ly, Planning Center Giving, Pushpay, or PayPal. There is no checkout built into the site and no donor database, and money never passes through Swing Arm Studios. If your church has no online giving yet, setting up that account is separate and is not included in Core.</div>
 <div class="district" id="districtBanner" hidden><strong>Florida District church offer.</strong><br>
-Core starts with no build fee + $29.99/month, and a standard church app in your colors can be added for +$99/month with no upfront. First month due at booking, then month to month. You are church family, not a contract: leave anytime with nothing more owed. The site is yours to take with you once 12 months are paid; until then it stays with Swing Arm Studios. Limited slots. Eligibility is confirmed with the church before a written quote; this page is an offer for Florida District churches, not a password or security check.</div>
+Core starts with no build fee + $29.99/month, and a standard church app in your colors can be added for +$99/month with no upfront. First month due at booking, then month to month. You are church family, not a contract: leave anytime with nothing more owed. The website, hosting, and care are provided by Swing Arm Studios while your subscription is active; if you cancel, the site comes down. Your domain and your church content remain yours. Limited slots. Eligibility is confirmed with the church before a written quote; this page is an offer for Florida District churches, not a password or security check.</div>
 <div class="district" id="scholarshipBanner" hidden><strong>If the price is still a stretch, ask us.</strong><br>
 A limited number of scholarships are funded directly by Swing Arm Studios as our gift to Florida District churches, considered case by case. They are separate from district funds, budgets and responsibility; the district is not footing the bill, and this is not a claim of district endorsement unless separately agreed.</div>
 <p id="customSampleNote" class="small" hidden></p>
@@ -760,7 +760,7 @@ function refresh(){
   document.getElementById("upfrontLabel").textContent=district?"One-time":"Upfront build";
   document.getElementById("upfrontTotal").innerHTML=district?(calc.upfront?money(calc.upfront):"No build fee"):(calc.discount?"<s>"+money(calc.regularUpfront)+"</s> ":"")+money(calc.upfront);
   document.getElementById("monthlyTotal").textContent=money(calc.monthly)+"/month";
-  document.getElementById("calcNote").textContent=district?"Florida District package price. No website build fee. First month due at booking, then month to month. You are church family, not a contract: leave anytime with nothing more owed. The site is yours to take with you once 12 months are paid; until then it stays with Swing Arm Studios. Limited slots. The domain and Custom work are not automatically discounted.":"Florida District package price.";
+  document.getElementById("calcNote").textContent=district?"Florida District package price. No website build fee. First month due at booking, then month to month. You are church family, not a contract: leave anytime with nothing more owed. The website, hosting, and care are provided by Swing Arm Studios while your subscription is active; if you cancel, the site comes down. Your domain and your church content remain yours. Limited slots. The domain and Custom work are not automatically discounted.":"Florida District package price.";
   document.getElementById("frameLabel").textContent=tierNames[tier];
  }
  const note=document.getElementById("customSampleNote"),unpictured=[];
