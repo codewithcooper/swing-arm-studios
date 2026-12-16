@@ -445,6 +445,15 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  .sample-site .page-title{overflow-wrap:anywhere}
 }
 
+/* Demo inputs and buttons stay clearly separated at every sample width. */
+.sample-site #visit .card input{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:48px;margin:.3rem 0 .65rem}
+.sample-site #visit .card label{display:block;clear:both;margin:.75rem 0 .25rem}
+.sample-site #visit .card .btn{display:inline-flex;align-items:center;justify-content:center;position:relative;clear:both;max-width:100%;min-height:48px;margin:1.1rem 0 0;padding:.8rem 1.2rem;white-space:normal;text-align:center;overflow-wrap:anywhere;vertical-align:top}
+.sample-site #visit .card input:disabled,.sample-site #visit .card button:disabled{cursor:not-allowed}
+@media(max-width:700px){
+ .sample-site #visit .card .btn{width:100%;box-sizing:border-box}
+ .sample-site #visit .card{min-width:0;overflow-wrap:break-word}
+}
 /* Florida District inquiry: same premium spacing and blur, contained on mobile. */
 .district-contact-dialog{box-sizing:border-box;width:min(580px,calc(100vw - 24px));max-width:580px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #ffffff9c;border-radius:24px;background:#fffdfa;color:#10243b;box-shadow:0 30px 94px #05162680;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(12px) scale(.98);transition:opacity 240ms ease,transform 260ms cubic-bezier(.22,.65,.3,1)}
 .district-contact-dialog.is-open{opacity:1;transform:none}
@@ -1190,7 +1199,8 @@ document.getElementById("districtContactOpen").addEventListener("click",()=>{
  districtContactForm.reset();
  contactStarted=Date.now();contactSending=false;contactSnapshot=districtOrderSummary();
  contactSetStatus("");districtContactFallback.hidden=true;
- districtContactSend.disabled=false;
+ districtContactForm.querySelectorAll("input,textarea").forEach(el=>{el.disabled=false});
+ districtContactSend.hidden=false;districtContactSend.disabled=false;
  districtContactDialog.querySelector("#districtContactTitle").textContent=t.title;
  districtContactDialog.querySelector("#districtContactIntro").textContent=t.intro;
  districtContactDialog.querySelectorAll("[data-contact-text]").forEach(el=>{el.textContent=t[el.dataset.contactText]});
@@ -1202,6 +1212,7 @@ document.getElementById("districtContactOpen").addEventListener("click",()=>{
  document.getElementById("districtContactSummary").textContent=contactSnapshot;
  document.getElementById("districtContactCancel").textContent=t.cancel;
  districtContactSend.textContent=t.send;
+ districtContactForm.querySelector("details").open=false;
  districtContactFallback.textContent=t.draft;
  contactPreviousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
  districtContactDialog.showModal();
