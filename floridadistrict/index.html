@@ -554,6 +554,17 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
 }
 @media(prefers-reduced-motion:reduce){.wizard .btn,.wizard .continue,.wizard .back,.district-contact-send,.district-contact-cancel,.district-contact-close,.sample-site .btn,.sample-site .page-nav button,.sample-site .lang-switch button{transition:none!important;transform:none!important}}
 
+/* Place the actual translated wizard title and intro immediately below the mobile header.
+   Unlike Ridgeview's sample hero, these must be visible at initial paint without scrolling. */
+@media(max-width:700px){
+ body[data-current="tier"] [data-screen="tier"]{display:contents}
+ body[data-current="tier"] [data-screen="tier"]>h1{order:-4;opacity:1;visibility:visible;transform:none;animation:none}
+ body[data-current="tier"] [data-screen="tier"]>.sub{order:-3;opacity:1;visibility:visible;transform:none;animation:none}
+ body[data-current="tier"] .progress{order:-2}
+ body[data-current="tier"] .track{order:-1}
+ body[data-current="tier"] .tiers{order:0}
+ body[data-current="tier"] .customEntry{order:1}
+}
 /* Compact mobile package picker: all three decisions precede the fixed action bar. */
 .tier-short,.tier-extra{display:none}
 @media(max-width:700px){
