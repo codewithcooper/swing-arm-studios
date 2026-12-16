@@ -353,6 +353,31 @@ body[data-current] .sitehead nav{display:flex!important}
 body[data-current]:not([data-current="tier"]):not([data-current="summary"]) .sitehead nav a{display:none!important}
 @media(max-width:700px){.sitehead .bar{gap:.45rem;padding:.6rem .7rem;flex-wrap:wrap}.sitehead nav{gap:.4rem;justify-content:flex-end;flex-wrap:wrap}.sitehead nav a.cta{font-size:.78rem;padding:.48rem .65rem}.site-language-button{min-height:40px;font-size:.76rem;padding:.45rem .6rem}}
 @media(max-width:420px){.site-language-name{display:none}.sitehead .bar{gap:.28rem}.sitehead nav{gap:.28rem}.sitehead nav a.cta{font-size:.72rem;padding:.44rem .5rem}.site-language-button{font-size:.72rem;padding:.42rem .5rem}}
+/* Keep the site credit out of the interactive wizard. It belongs after the final price screen. */
+body[data-current]:not([data-current="summary"]):not([data-current="sample"])>footer{display:none!important}
+/* Mobile wizard: use the viewport naturally; reserve the safe-area for reachable actions. */
+@media(max-width:700px){
+ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ body[data-current]:not([data-current="sample"]) .wizard{box-sizing:border-box;flex:1 0 auto;min-height:0;width:100%;display:flex;flex-direction:column;padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px))}
+ body[data-current]:not([data-current="sample"]) .wizard>[data-screen]:not([hidden]){min-width:0}
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .navrow{
+  position:sticky;bottom:0;z-index:15;display:flex;align-items:center;
+  margin-top:auto;padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom,0px));
+  gap:.45rem .7rem;background:var(--bg);border-top:1px solid var(--line);
+ }
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .navrow .running{order:-1;flex-basis:100%;width:100%;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere}
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .navrow .spacer{display:none}
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .navrow .back,
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .navrow .continue{
+  flex:1 1 0;min-width:0;min-height:48px;padding:.7rem .8rem;text-align:center;
+ }
+ body[data-current="summary"] .navrow{margin-top:1.2rem}
+ body[data-current="summary"]>footer{margin-top:0}
+ body[data-current="sample"]{display:block;min-height:0}
+}
+@media(max-width:620px){
+ body[data-current]:not([data-current="tier"]):not([data-current="summary"]):not([data-current="sample"]) .wizard{padding-bottom:0}
+}
 /* No Hope transition can run behind a language chooser. */
 .sample-site.sample-hero-held .hero-copy{animation:none!important;opacity:0!important;transform:translateY(26px) scale(.985)!important}
 .sample-site.sample-hero-held .hero-stage::after{animation:none!important;opacity:0!important}
