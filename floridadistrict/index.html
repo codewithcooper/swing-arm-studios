@@ -401,6 +401,13 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  .wizard a.btn,.continue,.back,.framebar .back,.site-language-button,.language-option,.tier .pick{transition:none!important}
  .wizard a.btn:hover,.continue:hover,.language-option:hover{transform:none!important}
 }
+/* Keep long translated sample-frame labels within narrow phone viewports. */
+@media(max-width:700px){
+ body[data-current="sample"] .framebar{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0;max-width:100%;align-items:center}
+ body[data-current="sample"] .framebar .back{flex:0 1 auto;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ body[data-current="sample"] .framebar .frameTitle{flex:1 1 135px;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.2rem .45rem;text-align:right;overflow-wrap:anywhere}
+ body[data-current="sample"] .framebar .frameTitle>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
 /* Consistent responsive media and navigation for every sample page. */
 .sample-site .video{position:relative;display:block;width:100%;max-width:100%;height:auto;min-height:0;aspect-ratio:16/9;padding:0;overflow:hidden;background:#081a2e}
 .sample-site .video>iframe,.sample-site .video iframe,.sample-site .video>#ytPlay{
