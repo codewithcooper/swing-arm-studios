@@ -439,7 +439,7 @@
   var firstField = form.elements.namedItem("name");
   var previousFocus = null;
 
-  function openContact() {
+  function openContact(type) { if (type) { var typeField = form.elements.namedItem("projectType"); if (typeField) typeField.value = type; }
     if (dialog.open) return;
     previousFocus = document.activeElement;
     status.textContent = "";
@@ -460,7 +460,7 @@
     var el = event.target.closest("a[href='#contact'],[data-contact-open]");
     if (!el) return;
     event.preventDefault();
-    openContact();
+    openContact(el.getAttribute("data-contact-type"));
   });
   if (close) close.addEventListener("click", closeContact);
   if (cancel) cancel.addEventListener("click", closeContact);
