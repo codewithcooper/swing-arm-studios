@@ -1130,8 +1130,13 @@ function refresh(){
   const customLogo=calc.lines.find(l=>l.key==="logo");
   const customHands=calc.lines.find(l=>l.key==="handsOff");
   document.getElementById("calcLines").innerHTML='<div class="row"><span>Custom build, from your checked list</span><span>Quoted in writing</span></div>'+(customApp?'<div class="row"><span>'+(district?'Standard church app':'Custom church app')+', iPhone and Android, with store care</span><span>'+(district?'No upfront · ':money(customApp.upfront)+' + ')+money(customApp.monthly)+'/mo</span></div>':'')+(customLogo?'<div class="row"><span>Church logo, vectors and basic print kit</span><span>'+money(customLogo.upfront)+(district?' one time':' upfront')+'</span></div>':'')+(customHands?'<div class="row"><span>Hands-off updates, up to 4 requests or 1 hour a month</span><span>No upfront · '+money(customHands.monthly)+'/mo</span></div>':'')+(config.needsDomain?'<div class="row"><span>Domain, registered, connected and renewed</span><span>$39/year</span></div>':'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
-  document.getElementById("upfrontRow").hidden=true;
-  document.getElementById("monthlyRow").hidden=true;
+  const customKnownMonthly=calc.lines.reduce((sum,l)=>sum+(l.monthly||0),0);
+  const customKnownOneTime=calc.lines.reduce((sum,l)=>sum+(l.upfront||0),0);
+  document.getElementById("upfrontRow").hidden=false;
+  document.getElementById("monthlyRow").hidden=false;
+  document.getElementById("upfrontLabel").textContent="Known one-time add-ons (plus custom quote)";
+  document.getElementById("upfrontTotal").textContent=money(customKnownOneTime);
+  document.getElementById("monthlyTotal").textContent=money(customKnownMonthly)+"/month in selected add-ons + custom quote";
   document.getElementById("calcNote").textContent="No instant total on purpose. We quote exactly what you checked, plus anything you described, in writing before work starts."+(district?" District package prices do not automatically apply to custom work; the district app price is itemized above when checked, and scholarships can still be asked for.":"");
   document.getElementById("frameLabel").textContent="Custom";
  }else{
@@ -1145,8 +1150,24 @@ function refresh(){
   document.getElementById("summary").textContent=tierNames[tier]+" package. "+adds[tier]+" "+language+". "+methods[config.contentMethod]+"."+(config.appAddon?" Plus the "+(district?"standard":"custom")+" church app add-on, at its own cost.":"");
   const names={core:"Core package",standard:"Standard package",premium:"Premium package"};
   const methodNames={standard:includedName,handsOff:"Hands-off updates",appAddon:(district?"Standard":"Custom")+" church app add-on, iPhone and Android, with store care",domain:"Domain, registered, connected and renewed",logo:"Church logo, vectors and basic print kit"};
-  document.getElementById("calcLines").innerHTML=calc.lines.map((l,i)=>
-   '<div class="row"><span>'+(i===0?names[l.key]:methodNames[l.key])+'</span><span>'+(l.yearly?money(l.yearly)+"/year":l.included?"Included":district&&i===0?("No build fee · "+money(l.monthly)+"/mo"):l.upfront===0&&i>0?("No upfront · "+money(l.monthly)+"/mo"):l.monthly===0&&i>0?money(l.upfront)+(district?" one time":" upfront"):money(l.upfront)+" + "+money(l.monthly)+"/mo")+'</span></div>').join("")+(config.needsDomain?"":'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
+  const priceLine=l=>{
+   if(l.key==="standard"&&l.included)return "Included in the package";
+   if(l.yearly)return money(l.yearly)+"/year";
+   if(iPriceIsBase(l))return (district?"No website build fee · ":"")+money(l.monthly)+"/month";
+   const fees=[];
+   if(l.upfront)fees.push(money(l.upfront)+" one time");
+   if(l.monthly)fees.push("+"+money(l.monthly)+"/month");
+   return fees.length?fees.join(" · "):"Included in the package";
+  };
+  const iPriceIsBase=l=>l.key===tier;
+  const extras=[
+   '<div class="row"><span>Hands-off updates</span><span>'+(config.contentMethod==="handsOff"?"+$49/month":"Not selected")+'</span></div>',
+   '<div class="row"><span>New logo design</span><span>'+(config.needsLogo?"+$99 one time":"Not selected")+'</span></div>',
+   '<div class="row"><span>Church app</span><span>'+(config.appAddon?"+$99/month":"Not selected")+'</span></div>',
+   '<div class="row"><span>Domain registration</span><span>'+(config.needsDomain?"+$39/year":"Not selected (existing domain)")+'</span></div>'
+  ];
+  document.getElementById("calcLines").innerHTML=calc.lines.filter(l=>l.key===tier||l.key==="standard").map(l=>
+   '<div class="row"><span>'+(names[l.key]||includedName)+'</span><span>'+priceLine(l)+'</span></div>').join("")+extras.join("");
   document.getElementById("upfrontLabel").textContent=district?"One-time":"Upfront build";
   document.getElementById("upfrontTotal").innerHTML=district?(calc.upfront?money(calc.upfront):"No build fee"):(calc.discount?"<s>"+money(calc.regularUpfront)+"</s> ":"")+money(calc.upfront);
   document.getElementById("monthlyTotal").textContent=money(calc.monthly)+"/month";
@@ -1192,8 +1213,8 @@ function districtOrderSummary(){
   "Logo: "+(c.needsLogo?"New church logo (+$99 one time)":"Existing logo (no logo fee)"),
   "Domain: "+(c.needsDomain?"New .com/.org (+$39/year)":"Existing domain (no domain fee)"),
   "Church app: "+(custom?(c.customItems.includes("churchApp")?"Standard church app (+$99/month, no upfront)":"Not selected"):(c.appAddon?"Standard church app (+$99/month, no upfront)":"Not selected")),
-  "Monthly total: "+(custom?"Custom site price quoted in writing"+(p.lines.filter(x=>x.monthly).length?" (known selected add-ons itemized below)":""):money(p.monthly)+"/month"),
-  "One-time total: "+(custom?"Custom site price quoted in writing":p.upfront?money(p.upfront):"$0 (no website build fee)"),
+  "Monthly total: "+(custom?"Custom site quoted separately; known selected add-ons "+money(p.lines.reduce((sum,l)=>sum+(l.monthly||0),0))+"/month":money(p.monthly)+"/month"),
+  "One-time total: "+(custom?"Custom site quoted separately; known selected add-ons "+money(p.lines.reduce((sum,l)=>sum+(l.upfront||0),0)):p.upfront?money(p.upfront):"$0 (no website build fee)"),
   "Annual domain: "+(c.needsDomain?money(p.yearly)+"/year":"$0"),
  ];
  if(custom){
@@ -1492,7 +1513,10 @@ document.getElementById("show").addEventListener("click",()=>{
   choice=>{sampleLanguageController.setLanguage(choice);document.getElementById("sample").classList.remove("sample-hero-held")});
  else {sampleLanguageController.setLanguage("en");document.getElementById("sample").classList.remove("sample-hero-held")};
 });
-document.querySelectorAll("input").forEach(x=>x.addEventListener("change",refresh));
+// Recalculate from the actual checked controls on every change, including mobile
+// label taps and translated options; don't rely on a stale step snapshot.
+document.addEventListener("change",e=>{if(e.target.matches('.wizard input[type="radio"],.wizard input[type="checkbox"]'))refresh()});
+document.addEventListener("input",e=>{if(e.target.matches('.wizard input[type="radio"],.wizard input[type="checkbox"],#customDetails'))refresh()});
 function resetWizard(){
  path="package";tier="core";picked=false;
  document.querySelector('input[name="language"][value="en"]').checked=true;
