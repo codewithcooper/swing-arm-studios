@@ -392,7 +392,7 @@ label.choice strong{font-size:1.08rem}
 <p class="sub">Your website uses your church’s logo and colors.</p>
 <label class="choice"><input type="radio" name="logo" value="own" checked><span><strong>We already have a logo</strong><span>Send us the files and we build around them.</span><span class="price">No fee</span></span></label>
 <label class="choice"><input type="radio" name="logo" value="need"><span><strong>We need a logo</strong><span>Simple church logo: two concepts, two revision rounds on your choice, basic print kit with vector SVG, print-ready PDF/EPS, transparent PNGs in black, white and color versions. Your church owns the final logo.</span><span class="price" id="logoPrice">+$299 upfront</span></span></label>
-<p class="small">Not a full brand identity, naming, signage, or unlimited revisions. Those are quoted separately.<span id="logoDistrictNote" hidden> Florida District churches pay the $199 logo price above.</span></p>
+<p class="small">Not a full brand identity, naming, signage, or unlimited revisions. Those are quoted separately.<span id="logoDistrictNote" hidden> Florida District churches pay the $99 one-time logo price above.</span></p>
 </section>
 
 
@@ -408,10 +408,10 @@ label.choice strong{font-size:1.08rem}
 <h1 tabindex="-1">Add a church app?</h1>
 <p class="sub">One add-on, with its own cost. It can go with Core, Standard, or Premium, and it carries the package you chose. It does not quietly add another package’s features.</p>
 <label class="choice"><input type="radio" name="appAddon" value="no" checked><span><strong>No app</strong><span>Your website works beautifully on a phone without one.</span><span class="price">No added cost</span></span></label>
-<label class="choice"><input type="radio" name="appAddon" value="yes"><span><strong>Custom church app for iPhone and Android</strong><span id="appCarries"></span><span class="price" id="appPrice">Its own cost: +$499 upfront · +$249/month store care</span></span></label>
+<label class="choice"><input type="radio" name="appAddon" value="yes"><span><strong id="appTitle">Custom church app for iPhone and Android</strong><span id="appCarries"></span><span class="price" id="appPrice">Its own cost: +$499 upfront · +$249/month store care</span></span></label>
 <div class="district"><strong>Built for your church.</strong><br>
-Each app is custom built for that church, not cookie cutter: your name, logo and colors in both app stores; the public content of your chosen package, such as visit information and forms, plus sermons, events, livestream and Planning Center links where your package has them; a Give button to your existing provider; push notifications; app-store listing setup handled for you, with your church’s written permission in the agreement; and store care for the updates Apple and Google require.</div>
-<p class="small">Custom built, with sane scope and limited push notifications and support. Store approval is Apple’s and Google’s decision, so nobody honest can guarantee it. Member login, a custom database, donor records, in-app checkout and a custom Planning Center API are Custom work, quoted first. The app has a 12-month term, with the first month due at booking.<span id="appDistrictNote" hidden> That district price is for Florida District churches only.</span></p>
+<span id="appBuiltText">Each app is custom built for that church, not cookie cutter: your name, logo and colors in both app stores; the public content of your chosen package, such as visit information and forms, plus sermons, events, livestream and Planning Center links where your package has them; a Give button to your existing provider; push notifications; app-store listing setup handled for you, with your church’s written permission in the agreement; and store care for the updates Apple and Google require.</span></div>
+<p class="small"><span id="appScopeText">Custom built, with sane scope</span> and limited push notifications and support. Store approval is Apple’s and Google’s decision, so nobody honest can guarantee it. Member login, a custom database, donor records, in-app checkout and a custom Planning Center API are Custom work, quoted first. The app has a 12-month term, with the first month due at booking.<span id="appDistrictNote" hidden> That district price is for Florida District churches only.</span></p>
 </section>
 
 <section data-screen="summary" class="narrow" hidden>
@@ -420,7 +420,7 @@ Each app is custom built for that church, not cookie cutter: your name, logo and
 <p id="summary" aria-live="polite"></p>
 <ul class="checked" id="checkedList" hidden></ul>
 <div class="calc" aria-live="polite"><h2>Your price</h2><div id="calcLines"></div>
-<div class="row total" id="upfrontRow"><strong>Upfront build</strong><strong id="upfrontTotal"></strong></div>
+<div class="row total" id="upfrontRow"><strong id="upfrontLabel">Upfront build</strong><strong id="upfrontTotal"></strong></div>
 <div class="row" id="monthlyRow"><strong>Monthly</strong><strong id="monthlyTotal"></strong></div>
 <div class="row" id="yearlyRow" hidden><strong>Yearly domain</strong><strong id="yearlyTotal"></strong></div>
 <p class="muted" id="calcNote"></p></div>
@@ -432,7 +432,7 @@ Premium uses what your church already has: public Planning Center Church Center 
 <div class="district"><strong>About giving.</strong><br>
 Core includes a Give button linking to the church's existing provider, such as Tithe.ly, Planning Center Giving, Pushpay, or PayPal. There is no checkout built into the site and no donor database, and money never passes through Swing Arm Studios. If your church has no online giving yet, setting up that account is separate and is not included in Core.</div>
 <div class="district" id="districtBanner" hidden><strong>Florida District church offer.</strong><br>
-Core starts at $99 upfront + $29.99/month, and a custom church app can be added for $99 upfront + $199/month, with the first month due at booking and a 12-month monthly term. Limited slots. Eligibility is confirmed with the church before a written quote; this page is an offer for Florida District churches, not a password or security check.</div>
+Core starts with no build fee + $29.99/month, and a standard church app in your colors can be added for +$99/month with no upfront. First month due at booking, 12-month term; if you leave early, the remaining term is due. Limited slots. Eligibility is confirmed with the church before a written quote; this page is an offer for Florida District churches, not a password or security check.</div>
 <div class="district" id="scholarshipBanner" hidden><strong>If the price is still a stretch, ask us.</strong><br>
 A limited number of scholarships are funded directly by Swing Arm Studios as our gift to Florida District churches, considered case by case. They are separate from district funds, budgets and responsibility; the district is not footing the bill, and this is not a claim of district endorsement unless separately agreed.</div>
 <p id="customSampleNote" class="small" hidden></p>
@@ -474,13 +474,13 @@ var CUSTOM_ITEMS=["visit","whatsapp","giving","forms","seo","sermons","events",
 
 var PRICING={
  packages:{
-  core:{public:{upfront:499,monthly:29},district:{upfront:99,monthly:29.99}},
-  standard:{public:{upfront:699,monthly:79},district:{upfront:299,monthly:59.99}},
-  premium:{public:{upfront:899,monthly:119},district:{upfront:499,monthly:89.99}}
+  core:{public:{upfront:499,monthly:29},district:{upfront:0,monthly:29.99}},
+  standard:{public:{upfront:699,monthly:79},district:{upfront:0,monthly:59.99}},
+  premium:{public:{upfront:899,monthly:119},district:{upfront:0,monthly:99.99}}
  },
- appAddon:{public:{upfront:499,monthly:249},district:{upfront:99,monthly:199}},
+ appAddon:{public:{upfront:499,monthly:249},district:{upfront:0,monthly:99}},
  domain:{yearly:39,districtDiscountExempt:true},
- logo:{public:{upfront:299,monthly:0},district:{upfront:199,monthly:0}},
+ logo:{public:{upfront:299,monthly:0},district:{upfront:99,monthly:0}},
  contentMethods:{
   standard:{upfront:0,monthly:0,included:true},
   handsOff:{upfront:0,monthly:49},
@@ -524,7 +524,7 @@ function calculatePrice(config,offer){
   appAddon:config.appAddon,
   quotedSeparately:false,upfront:upfront,needsLogo:config.needsLogo,
   regularUpfront:regularUpfront,
-  discount:regularUpfront-upfront,
+  discount:district?0:regularUpfront-upfront,
   monthly:roundMoney(pkg.monthly+method.monthly+app.monthly),
   yearly:config.needsDomain?PRICING.domain.yearly:0,needsDomain:config.needsDomain,lines:lines};
 }
@@ -604,15 +604,20 @@ function applyOffer(next){
  document.getElementById("logoDistrictNote").hidden=!district;
  document.getElementById("appDistrictNote").hidden=!district;
  document.getElementById("logoPrice").textContent=district
-  ?"Florida District: +$199 upfront, vectors and print kit included"
+  ?"Florida District: +$99 one time, vectors and print kit included"
   :"+$299 upfront";
  document.getElementById("appPrice").textContent=district
-  ?"Florida District: +$99 upfront · +$199/month store care"
+  ?"Florida District: no upfront · +$99/month store care"
   :"Its own cost: +$499 upfront · +$249/month store care";
+ document.getElementById("appTitle").textContent=district?"Standard church app for iPhone and Android":"Custom church app for iPhone and Android";
+ document.getElementById("appBuiltText").textContent=district?"A standard church app in your colors, carrying your chosen package, not unlimited custom features: your name, logo and colors in both app stores; the public content of your chosen package, such as visit information and forms, plus sermons, events, livestream and Planning Center links where your package has them; a Give button to your existing provider; push notifications; app-store listing setup handled for you, with your church’s written permission in the agreement; and store care for the updates Apple and Google require.":"Each app is custom built for that church, not cookie cutter: your name, logo and colors in both app stores; the public content of your chosen package, such as visit information and forms, plus sermons, events, livestream and Planning Center links where your package has them; a Give button to your existing provider; push notifications; app-store listing setup handled for you, with your church’s written permission in the agreement; and store care for the updates Apple and Google require.";
+ document.getElementById("appScopeText").textContent=district?"Standard church app in your colors, not unlimited custom features, with sane scope":"Custom built, with sane scope";
+ const customAppInput=document.querySelector('[data-item="churchApp"]');
+ if(customAppInput){const lab=customAppInput.closest("label");lab.querySelector("strong").textContent=district?"Standard church app":"Custom church app";lab.querySelector("span span").textContent=district?"A standard church app in your colors for iPhone and Android, carrying the chosen package, not unlimited custom features. Its price is itemized in the summary; work beyond the stated scope is quoted separately.":"Custom built for your church for iPhone and Android, not cookie cutter. Its price is itemized in the summary; work beyond the stated scope is quoted separately."}
  document.getElementById("tierEyebrow").textContent=district?"Florida District church websites":"Church websites";
  document.querySelectorAll("[data-tier]").forEach(b=>{
   const x=ChurchConfig.calculatePrice(ChurchConfig.tierConfig(b.dataset.tier),offer);
-  b.querySelector("[data-starting]").textContent=money(x.upfront)+" upfront + "+money(x.monthly)+"/month";
+  b.querySelector("[data-starting]").textContent=(district?"No build fee + ":money(x.upfront)+" upfront + ")+money(x.monthly)+"/month";
  });
 }
 applyOffer(offer);
@@ -645,6 +650,7 @@ ChurchConfig.CUSTOM_ITEMS.forEach(f=>{
  label.querySelector("span span").textContent=labels[f][1];
  checksBox.appendChild(label);
 });
+applyOffer(offer);
 function flow(){return path==="custom"
  ?["tier","customItems","customDetails","language","updates","logo","domain","summary","sample"]
  :["tier","language","updates","logo","domain","app","summary","sample"]}
@@ -678,7 +684,7 @@ function refresh(){
   premium:"With Premium, the app carries everything in Standard plus public Planning Center groups and events, your existing livestream and registration links, with push notifications."};
  document.getElementById("appCarries").textContent=carries[tier];
  document.getElementById("appBanner").hidden=!(config.appAddon||config.customItems.includes("churchApp"));
- document.getElementById("appBannerText").textContent=(district?"The Florida District app is $99 upfront + $199/month, for Florida District churches only. ":"The public app is $499 upfront + $249/month. ")+"The app has a 12-month term, with the first month due at booking. "+"Each app is custom built for that church, not cookie cutter, and itemized separately above. It has limited push notifications and support"+(config.path==="custom"?". ":", and it carries your chosen package’s public content without upgrading that package. ")+"App-store listing setup is handled for you, with your church’s written permission in the agreement. Store approval is Apple’s and Google’s decision, not a guarantee. Member login, a custom database, donor records, in-app checkout and a custom Planning Center API are Custom work, quoted first. No real app demo is pictured here.";
+ document.getElementById("appBannerText").textContent=(district?"The Florida District app is +$99/month with no upfront, for Florida District churches only. ":"The public app is $499 upfront + $249/month. ")+"The app has a 12-month term, with the first month due at booking. "+(district?"It is a standard church app in your colors, not unlimited custom features, and itemized separately above.":"Each app is custom built for that church, not cookie cutter, and itemized separately above.")+" It has limited push notifications and support"+(config.path==="custom"?". ":", and it carries your chosen package’s public content without upgrading that package. ")+"App-store listing setup is handled for you, with your church’s written permission in the agreement. Store approval is Apple’s and Google’s decision, not a guarantee. Member login, a custom database, donor records, in-app checkout and a custom Planning Center API are Custom work, quoted first. No real app demo is pictured here.";
  document.getElementById("yearlyRow").hidden=!config.needsDomain;
  document.getElementById("yearlyTotal").textContent=money(calc.yearly)+"/year";
  document.getElementById("scopeBanner").hidden=!(config.path==="package"&&config.tier==="premium");
@@ -686,10 +692,10 @@ function refresh(){
   document.getElementById("running").innerHTML="Custom · <b>quoted separately</b>";
   document.getElementById("summary").textContent="Custom, à la carte. "+language+". "+methods[config.contentMethod]+". You checked:";
   list.hidden=false;
-  list.innerHTML=config.customItems.length?config.customItems.map(f=>"<li>"+labels[f][0]+"</li>").join(""):"<li>Nothing checked yet. Go back and check what you want, or describe it.</li>";
+  list.innerHTML=config.customItems.length?config.customItems.map(f=>"<li>"+(district&&f==="churchApp"?"Standard church app":labels[f][0])+"</li>").join(""):"<li>Nothing checked yet. Go back and check what you want, or describe it.</li>";
   const customApp=calc.lines.find(l=>l.key==="churchApp");
   const customLogo=calc.lines.find(l=>l.key==="logo");
-  document.getElementById("calcLines").innerHTML='<div class="row"><span>Custom build, from your checked list</span><span>Quoted separately, not included</span></div>'+(customApp?'<div class="row"><span>Custom church app, iPhone and Android, with store care</span><span>'+money(customApp.upfront)+' + '+money(customApp.monthly)+'/mo</span></div>':'')+(customLogo?'<div class="row"><span>Church logo, vectors and basic print kit</span><span>'+money(customLogo.upfront)+' upfront</span></div>':'')+(config.needsDomain?'<div class="row"><span>Domain, registered, connected and renewed</span><span>$39/year</span></div>':'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
+  document.getElementById("calcLines").innerHTML='<div class="row"><span>Custom build, from your checked list</span><span>Quoted separately, not included</span></div>'+(customApp?'<div class="row"><span>'+(district?'Standard church app':'Custom church app')+', iPhone and Android, with store care</span><span>'+(district?'No upfront · ':money(customApp.upfront)+' + ')+money(customApp.monthly)+'/mo</span></div>':'')+(customLogo?'<div class="row"><span>Church logo, vectors and basic print kit</span><span>'+money(customLogo.upfront)+(district?' one time':' upfront')+'</span></div>':'')+(config.needsDomain?'<div class="row"><span>Domain, registered, connected and renewed</span><span>$39/year</span></div>':'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
   document.getElementById("upfrontRow").hidden=true;
   document.getElementById("monthlyRow").hidden=true;
   document.getElementById("calcNote").textContent="No instant total on purpose. We quote exactly what you checked, plus anything you described, in writing before work starts."+(district?" District package prices do not automatically apply to custom work; the district app price is itemized above when checked, and scholarships can still be asked for.":"");
@@ -698,18 +704,19 @@ function refresh(){
   list.hidden=true;
   document.getElementById("upfrontRow").hidden=false;
   document.getElementById("monthlyRow").hidden=false;
-  document.getElementById("running").innerHTML=tierNames[tier]+" · <b>"+money(calc.upfront)+" upfront + "+money(calc.monthly)+"/month</b>";
+  document.getElementById("running").innerHTML=tierNames[tier]+" · <b>"+(district?(calc.upfront?money(calc.upfront)+" one time":"No build fee"):money(calc.upfront)+" upfront")+" + "+money(calc.monthly)+"/month</b>";
   const adds={core:"The front door: visit, WhatsApp chat link, giving button, forms and local SEO. No dashboard; a few small updates included.",
    standard:"Everything in Core, plus sermons, events, ministries, staff, announcements, the Sunday QR hub, next-steps forms, and the do-it-yourself dashboard included.",
    premium:"Everything in Standard, do-it-yourself dashboard included, plus Planning Center, livestream, guest follow-up, registrations and the sermon podcast."};
-  document.getElementById("summary").textContent=tierNames[tier]+" package. "+adds[tier]+" "+language+". "+methods[config.contentMethod]+"."+(config.appAddon?" Plus the custom church app add-on, at its own cost.":"");
+  document.getElementById("summary").textContent=tierNames[tier]+" package. "+adds[tier]+" "+language+". "+methods[config.contentMethod]+"."+(config.appAddon?" Plus the "+(district?"standard":"custom")+" church app add-on, at its own cost.":"");
   const names={core:"Core package",standard:"Standard package",premium:"Premium package"};
-  const methodNames={standard:includedName,handsOff:"Hands-off updates",appAddon:"Custom church app add-on, iPhone and Android, with store care",domain:"Domain, registered, connected and renewed",logo:"Church logo, vectors and basic print kit"};
+  const methodNames={standard:includedName,handsOff:"Hands-off updates",appAddon:(district?"Standard":"Custom")+" church app add-on, iPhone and Android, with store care",domain:"Domain, registered, connected and renewed",logo:"Church logo, vectors and basic print kit"};
   document.getElementById("calcLines").innerHTML=calc.lines.map((l,i)=>
-   '<div class="row"><span>'+(i===0?names[l.key]:methodNames[l.key])+'</span><span>'+(l.yearly?money(l.yearly)+"/year":l.included?"Included":l.upfront===0&&i>0?("No upfront · "+money(l.monthly)+"/mo"):l.monthly===0&&i>0?money(l.upfront)+" upfront":money(l.upfront)+" + "+money(l.monthly)+"/mo")+'</span></div>').join("")+(config.needsDomain?"":'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
-  document.getElementById("upfrontTotal").innerHTML=(calc.discount?"<s>"+money(calc.regularUpfront)+"</s> ":"")+money(calc.upfront);
+   '<div class="row"><span>'+(i===0?names[l.key]:methodNames[l.key])+'</span><span>'+(l.yearly?money(l.yearly)+"/year":l.included?"Included":district&&i===0?("No build fee · "+money(l.monthly)+"/mo"):l.upfront===0&&i>0?("No upfront · "+money(l.monthly)+"/mo"):l.monthly===0&&i>0?money(l.upfront)+(district?" one time":" upfront"):money(l.upfront)+" + "+money(l.monthly)+"/mo")+'</span></div>').join("")+(config.needsDomain?"":'<div class="row"><span>Your existing domain</span><span>No fee</span></div>');
+  document.getElementById("upfrontLabel").textContent=district?"One-time":"Upfront build";
+  document.getElementById("upfrontTotal").innerHTML=district?(calc.upfront?money(calc.upfront):"No build fee"):(calc.discount?"<s>"+money(calc.regularUpfront)+"</s> ":"")+money(calc.upfront);
   document.getElementById("monthlyTotal").textContent=money(calc.monthly)+"/month";
-  document.getElementById("calcNote").textContent=district?"Florida District package price. First month due at booking, 12-month monthly term, limited slots. The domain and Custom work are not automatically discounted.":"Florida District package price.";
+  document.getElementById("calcNote").textContent=district?"Florida District package price. No website build fee. First month due at booking, 12-month term; if you leave early, the remaining term is due. Limited slots. The domain and Custom work are not automatically discounted.":"Florida District package price.";
   document.getElementById("frameLabel").textContent=tierNames[tier];
  }
  const note=document.getElementById("customSampleNote"),unpictured=[];
