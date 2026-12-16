@@ -1167,7 +1167,7 @@ function refresh(){
    '<div class="row"><span>Domain registration</span><span>'+(config.needsDomain?"+$39/year":"Not selected (existing domain)")+'</span></div>'
   ];
   document.getElementById("calcLines").innerHTML=calc.lines.filter(l=>l.key===tier||l.key==="standard").map(l=>
-   '<div class="row"><span>'+(names[l.key]||includedName)+'</span><span>'+priceLine(l)+'</span></div>').join("")+extras.join("");
+   '<div class="row"><span>'+(l.included?includedName:(names[l.key]||methodNames[l.key]||l.key))+'</span><span>'+priceLine(l)+'</span></div>').join("")+extras.join("");
   document.getElementById("upfrontLabel").textContent=district?"One-time":"Upfront build";
   document.getElementById("upfrontTotal").innerHTML=district?(calc.upfront?money(calc.upfront):"No build fee"):(calc.discount?"<s>"+money(calc.regularUpfront)+"</s> ":"")+money(calc.upfront);
   document.getElementById("monthlyTotal").textContent=money(calc.monthly)+"/month";
