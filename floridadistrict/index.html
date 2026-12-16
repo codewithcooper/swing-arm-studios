@@ -444,6 +444,33 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
  .sample-site main.paged>.page-head .wrap{padding-top:1.4rem;padding-bottom:1.15rem}
  .sample-site .page-title{overflow-wrap:anywhere}
 }
+
+/* Florida District inquiry: same premium spacing and blur, contained on mobile. */
+.district-contact-dialog{box-sizing:border-box;width:min(580px,calc(100vw - 24px));max-width:580px;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #ffffff9c;border-radius:24px;background:#fffdfa;color:#10243b;box-shadow:0 30px 94px #05162680;overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(12px) scale(.98);transition:opacity 240ms ease,transform 260ms cubic-bezier(.22,.65,.3,1)}
+.district-contact-dialog.is-open{opacity:1;transform:none}
+.district-contact-dialog::backdrop{background:rgba(5,16,31,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.district-contact-shell{padding:clamp(20px,4vw,34px)}
+.district-contact-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.district-contact-top h2{font:500 clamp(1.7rem,4vw,2.3rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.3rem 0 .7rem}
+.district-contact-close{background:#f5f2ed;border:1px solid #e2ddd3;border-radius:99px;min-width:48px;min-height:48px;color:#10243b;cursor:pointer;font:800 1.2rem Inter,system-ui,sans-serif}
+.district-contact-intro{font-size:.94rem;line-height:1.55;margin:0 0 1rem;color:#425c70}
+.district-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1rem}
+.district-contact-fields label{display:block;min-width:0;font-weight:750;color:#10243b;font-size:.88rem}
+.district-contact-fields input,.district-contact-fields textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:.3rem 0 0;padding:.75rem .85rem;border:1px solid #b9c8d5;border-radius:12px;color:#10243b;background:#fff;font:400 1rem Inter,system-ui,sans-serif;min-height:48px}
+.district-contact-fields textarea{min-height:90px;resize:vertical}
+.district-contact-fields .span-all{grid-column:1/-1}
+.district-contact-fields [aria-invalid="true"]{border:2px solid #b94508}
+.district-contact-summary{white-space:pre-wrap;overflow-wrap:anywhere;max-height:155px;overflow-y:auto;padding:.8rem 1rem;margin:.85rem 0;background:#f6f4ef;border:1px solid #e3e0d8;border-radius:14px;color:#33475c;font-size:.79rem;line-height:1.55}
+.district-contact-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+.district-contact-actions button{flex:1 1 170px;min-height:48px;padding:.75rem 1rem;font:800 .95rem Inter,system-ui,sans-serif;border-radius:999px;cursor:pointer}
+.district-contact-send{background:#b94508;color:#fff;border:0;box-shadow:0 12px 30px -18px #b94508}
+.district-contact-send:disabled{opacity:.65;cursor:wait}
+.district-contact-cancel{background:#fff;color:#10243b;border:1px solid #cbd5df}
+.district-contact-status{margin:.65rem 0 0;color:#7e3305;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.district-contact-fallback{display:inline-block;min-height:48px;margin:.5rem 0 0;color:#a53c05;font-size:.9rem;font-weight:800}
+.district-contact-dialog :focus-visible{outline:3px solid #ec853e;outline-offset:3px}
+@media(max-width:520px){.district-contact-fields{grid-template-columns:1fr}.district-contact-shell{padding:20px}.district-contact-summary{max-height:120px}.district-contact-actions{position:sticky;bottom:0;background:#fffdfa;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-bottom:-8px}.district-contact-actions button{flex-basis:120px}}
+@media(prefers-reduced-motion:reduce){.district-contact-dialog{transition:none;transform:none}}
 </style></head><body>
 <div id="languageVeil" class="language-veil" hidden>
  <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle" aria-describedby="languageIntro languageNote" tabindex="-1">
@@ -458,6 +485,26 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
   <p id="languageNote" class="language-note">The whole Florida District preview, including the builder and the sample, changes into your chosen language.</p>
  </div>
 </div>
+
+<dialog id="districtContactDialog" class="district-contact-dialog" aria-labelledby="districtContactTitle" aria-describedby="districtContactIntro">
+ <div class="district-contact-shell">
+  <div class="district-contact-top"><div><span class="language-kicker">Swing Arm Studios · Florida District</span><h2 id="districtContactTitle"></h2></div><button type="button" class="district-contact-close" id="districtContactClose" aria-label="Close">×</button></div>
+  <p class="district-contact-intro" id="districtContactIntro"></p>
+  <form id="districtContactForm" novalidate>
+   <div class="district-contact-fields">
+    <label><span data-contact-text="name"></span><input name="name" id="districtContactName" autocomplete="name" maxlength="120" required></label>
+    <label><span data-contact-text="church"></span><input name="church" id="districtContactChurch" autocomplete="organization" maxlength="140" required></label>
+    <label><span data-contact-text="email"></span><input name="email" id="districtContactEmail" type="email" autocomplete="email" maxlength="254" required></label>
+    <label><span data-contact-text="phone"></span><input name="phone" id="districtContactPhone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="span-all"><span data-contact-text="message"></span><textarea name="message" id="districtContactMessage" maxlength="900" rows="3"></textarea></label>
+   </div>
+   <details><summary id="districtContactSummaryLabel"></summary><div class="district-contact-summary" id="districtContactSummary"></div></details>
+   <p class="district-contact-status" id="districtContactStatus" role="status" aria-live="polite"></p>
+   <a class="district-contact-fallback" id="districtContactFallback" href="mailto:brian@swingarmstudios.com" hidden></a>
+   <div class="district-contact-actions"><button type="button" class="district-contact-cancel" id="districtContactCancel"></button><button type="submit" class="district-contact-send" id="districtContactSend"></button></div>
+  </form>
+ </div>
+</dialog>
 <header class="sitehead"><div class="bar">
 <a class="brand" href="https://www.swingarmstudios.com/" aria-label="Swing Arm Studios home"><img src="/floridadistrict/assets/swing-arm-mark.png" alt=""><img class="sa-wordmark" src="/floridadistrict/assets/swing-arm-wordmark.png" alt=""></a>
 <nav><a href="#" data-restart>Packages</a><a class="cta" href="#" data-restart>Build your sample</a><button id="languageHeader" type="button" class="site-language-button" aria-label="Change preferred language"><span class="site-language-name">Language · </span><span id="languageChoiceLabel">English</span><span aria-hidden="true"> ▾</span></button></nav>
@@ -595,7 +642,7 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
 <div class="row" id="monthlyRow"><strong>Monthly</strong><strong id="monthlyTotal"></strong></div>
 <div class="row" id="yearlyRow" hidden><strong>Yearly domain</strong><strong id="yearlyTotal"></strong></div>
 <p class="muted" id="calcNote"></p></div>
-<p><a class="btn" href="mailto:brian@swingarmstudios.com?subject=Florida%20District%20church%20website">Talk to Brian about this</a></p>
+<p><button type="button" class="btn" id="districtContactOpen">Talk to Brian about this</button></p>
 <div class="district" id="scopeBanner" hidden><strong>How Premium connections work.</strong><br>
 Premium uses what your church already has: public Planning Center Church Center groups and events, your existing YouTube or Facebook stream, and one guest welcome sequence in your own messaging provider. Provider and messaging costs are extra. A custom Planning Center API build, sermon transcription, member login or archive migration is Custom work, quoted first.</div>
 <div class="district" id="appBanner" hidden><strong>About the app add-on.</strong><br>
@@ -797,7 +844,7 @@ function localizePreview(lang){
  let node;
  while((node=walker.nextNode())){
   const parent=node.parentElement;
-  if(!parent||parent.closest("script,style,noscript,#sample"))continue;
+  if(!parent||parent.closest("script,style,noscript,#sample,#districtContactDialog"))continue;
   const value=node.nodeValue;if(!value.trim())continue;
   let record=originalText.get(node);
   if(!record||record.output!==value){record={english:value,output:value};originalText.set(node,record)}
@@ -806,7 +853,7 @@ function localizePreview(lang){
   record.output=next;
  }
  for(const el of document.querySelectorAll("[aria-label],[placeholder],[title]")){
-  if(el.closest("#sample"))continue;
+  if(el.closest("#sample,#districtContactDialog"))continue;
   let attrState=originalAttributes.get(el);if(!attrState){attrState={};originalAttributes.set(el,attrState)}
   for(const attr of ["aria-label","placeholder","title"]){
    if(!el.hasAttribute(attr))continue;
@@ -1079,6 +1126,119 @@ function refresh(){
  if(previewLocale!=="en")queueMicrotask(()=>localizePreview(previewLocale));
  return config;
 }
+
+/* District inquiry uses the existing /api/contact email delivery, without altering homepage behavior. */
+const districtContactDialog=document.getElementById("districtContactDialog");
+const districtContactForm=document.getElementById("districtContactForm");
+const districtContactStatus=document.getElementById("districtContactStatus");
+const districtContactFallback=document.getElementById("districtContactFallback");
+const districtContactSend=document.getElementById("districtContactSend");
+const CONTACT_TEXT={
+ en:{title:"Talk to Brian",intro:"Tell us about your church. Your selected website details are included automatically.",name:"Your name *",church:"Church name *",email:"Email address *",phone:"Phone (optional)",message:"Anything else? (optional)",namePh:"Your name",churchPh:"Your church",emailPh:"you@example.com",phonePh:"Best number to reach you",messagePh:"Questions, timeline, or anything Brian should know",summary:"View your selected website details",send:"Send my inquiry",sending:"Sending…",cancel:"Not now",close:"Close",required:"Please enter your name, church, and a valid email address.",failed:"The message could not be delivered. Your details are still here. Try again or open an email draft.",saved:"Your inquiry was received, but email delivery was not confirmed.",success:"Your inquiry was emailed to Brian. Thank you!",draft:"Open an email draft instead (you must send it from your email app)."},
+ es:{title:"Habla con Brian",intro:"Cuéntanos sobre tu iglesia. Incluiremos automáticamente las opciones que elegiste.",name:"Tu nombre *",church:"Nombre de la iglesia *",email:"Correo electrónico *",phone:"Teléfono (opcional)",message:"¿Algo más? (opcional)",namePh:"Tu nombre",churchPh:"Tu iglesia",emailPh:"tu@ejemplo.com",phonePh:"Número para contactarte",messagePh:"Preguntas, fechas o detalles para Brian",summary:"Ver las opciones del sitio web",send:"Enviar mi consulta",sending:"Enviando…",cancel:"Ahora no",close:"Cerrar",required:"Escribe tu nombre, el nombre de tu iglesia y un correo válido.",failed:"No se pudo entregar el mensaje. Conservamos tus datos aquí. Inténtalo otra vez o abre un borrador.",saved:"Recibimos tu consulta, pero no se confirmó el envío por correo.",success:"Tu consulta se envió por correo a Brian. ¡Gracias!",draft:"Abrir un borrador de correo (debes enviarlo desde tu aplicación de correo)."},
+ ht:{title:"Pale ak Brian",intro:"Pale nou de legliz ou. N ap mete chwa sit entènèt ou yo nan mesaj la otomatikman.",name:"Non ou *",church:"Non legliz la *",email:"Adrès imèl *",phone:"Telefòn (si ou vle)",message:"Lòt detay (si ou vle)",namePh:"Non ou",churchPh:"Legliz ou",emailPh:"ou@egzanp.com",phonePh:"Nimewo pou kontakte ou",messagePh:"Kesyon, dat, oswa lòt detay pou Brian",summary:"Gade chwa sit entènèt ou yo",send:"Voye demann mwen",sending:"N ap voye…",cancel:"Pa kounye a",close:"Fèmen",required:"Antre non ou, non legliz la, ak yon adrès imèl ki valab.",failed:"Nou pa t kapab voye mesaj la. Enfòmasyon ou yo toujou la. Eseye ankò oswa ouvri yon bouyon imèl.",saved:"Nou resevwa demann ou a, men nou pa konfime imèl la te voye.",success:"Nou voye demann ou a bay Brian pa imèl. Mèsi!",draft:"Ouvri yon bouyon imèl (ou dwe voye li nan aplikasyon imèl ou)."}
+};
+const DISTRICT_TERMS="Florida District package website: no build fee; month to month; first month due at booking; leave anytime with nothing more owed. Swing Arm Studios provides the website, hosting and care only while the subscription is active; on cancellation the site comes down. The church retains ownership of its domain and church content. Custom builds are quoted separately; no unquoted custom build price is promised.";
+let contactStarted=0,contactSending=false,contactRestoreFocus=null,contactCloseTimer=null,contactSnapshot="";
+function districtOrderSummary(){
+ const c=readMenu(),p=ChurchConfig.calculatePrice(c,offer);
+ const lang=c.bilingual?"English + "+(c.secondLanguage==="ht"?"Haitian Creole (Kreyòl)":"Spanish (Español)"):"English only";
+ const custom=c.path==="custom";
+ const details=document.getElementById("customDetails").value.trim();
+ const names={core:"Core",standard:"Standard",premium:"Premium"};
+ const lines=[
+  "FLORIDA DISTRICT CHURCH WEBSITE — SELECTED ORDER",
+  "Form language: "+({en:"English",es:"Español",ht:"Kreyòl"}[preferredLanguage]||"English"),
+  "Package: "+(custom?"Custom / à la carte (written quote required)":names[c.tier]),
+  "Site languages: "+lang,
+  "Updates: "+(c.contentMethod==="handsOff"?"Hands-off updates (+$49/month)":custom?"Standard updates (custom scope)":
+   c.tier==="core"?"Limited updates included (no dashboard)":"Do-it-yourself dashboard included"),
+  "Logo: "+(c.needsLogo?"New church logo (+$99 one time)":"Existing logo (no logo fee)"),
+  "Domain: "+(c.needsDomain?"New .com/.org (+$39/year)":"Existing domain (no domain fee)"),
+  "Church app: "+(custom?(c.customItems.includes("churchApp")?"Standard church app (+$99/month, no upfront)":"Not selected"):(c.appAddon?"Standard church app (+$99/month, no upfront)":"Not selected")),
+  "Monthly total: "+(custom?"Custom site price quoted in writing"+(p.lines.filter(x=>x.monthly).length?" (known selected add-ons itemized below)":""):money(p.monthly)+"/month"),
+  "One-time total: "+(custom?"Custom site price quoted in writing":p.upfront?money(p.upfront):"$0 (no website build fee)"),
+  "Annual domain: "+(c.needsDomain?money(p.yearly)+"/year":"$0"),
+ ];
+ if(custom){
+  lines.push("Custom selections: "+(c.customItems.length?c.customItems.map(x=>labels[x][0]).join(", "):"None selected"));
+  lines.push("Custom details: "+(details||"None"));
+  const known=p.lines.filter(x=>x.key!=="custom").map(x=>x.key+": "+(x.upfront?money(x.upfront)+" one time, ":"")+(x.monthly?money(x.monthly)+"/month":x.yearly?money(x.yearly)+"/year":"included"));
+  if(known.length)lines.push("Known add-ons: "+known.join("; "));
+ }
+ lines.push("", "TERMS",DISTRICT_TERMS,"", "This is an inquiry, not a finalized booking or written quote.");
+ return lines.join("\n");
+}
+function contactEmailDraft(){
+ const f=districtContactForm.elements;
+ const body=["Name: "+f.name.value.trim(),"Church: "+f.church.value.trim(),"Email: "+f.email.value.trim(),"Phone: "+(f.phone.value.trim()||"Not provided"),"Message: "+(f.message.value.trim()||"None"),"",contactSnapshot].join("\n");
+ return "mailto:brian@swingarmstudios.com?subject="+encodeURIComponent("Florida District church website inquiry — "+f.church.value.trim())+"&body="+encodeURIComponent(body);
+}
+function contactSetStatus(message){districtContactStatus.textContent=message}
+function contactClose(){
+ if(contactSending)return;
+ districtContactDialog.classList.remove("is-open");
+ clearTimeout(contactCloseTimer);
+ const finish=()=>{if(districtContactDialog.open)districtContactDialog.close();document.body.style.overflow=contactPreviousOverflow;if(contactRestoreFocus?.isConnected)contactRestoreFocus.focus({preventScroll:true})};
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)finish();
+ else contactCloseTimer=setTimeout(finish,270);
+}
+let contactPreviousOverflow="";
+document.getElementById("districtContactOpen").addEventListener("click",()=>{
+ contactRestoreFocus=document.activeElement;
+ const t=CONTACT_TEXT[preferredLanguage]||CONTACT_TEXT.en;
+ districtContactForm.reset();
+ contactStarted=Date.now();contactSending=false;contactSnapshot=districtOrderSummary();
+ contactSetStatus("");districtContactFallback.hidden=true;
+ districtContactSend.disabled=false;
+ districtContactDialog.querySelector("#districtContactTitle").textContent=t.title;
+ districtContactDialog.querySelector("#districtContactIntro").textContent=t.intro;
+ districtContactDialog.querySelectorAll("[data-contact-text]").forEach(el=>{el.textContent=t[el.dataset.contactText]});
+ for(const field of ["name","church","email","phone","message"]){
+  const el=districtContactForm.elements[field];el.placeholder=t[field+"Ph"];el.removeAttribute("aria-invalid");
+ }
+ document.getElementById("districtContactClose").setAttribute("aria-label",t.close);
+ document.getElementById("districtContactSummaryLabel").textContent=t.summary;
+ document.getElementById("districtContactSummary").textContent=contactSnapshot;
+ document.getElementById("districtContactCancel").textContent=t.cancel;
+ districtContactSend.textContent=t.send;
+ districtContactFallback.textContent=t.draft;
+ contactPreviousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
+ districtContactDialog.showModal();
+ requestAnimationFrame(()=>districtContactDialog.classList.add("is-open"));
+ districtContactForm.elements.name.focus({preventScroll:true});
+});
+document.getElementById("districtContactCancel").addEventListener("click",contactClose);
+document.getElementById("districtContactClose").addEventListener("click",contactClose);
+districtContactDialog.addEventListener("cancel",e=>{e.preventDefault();contactClose()});
+districtContactDialog.addEventListener("click",e=>{if(e.target===districtContactDialog)contactClose()});
+districtContactForm.addEventListener("input",e=>{if(e.target.matches("input,textarea"))e.target.removeAttribute("aria-invalid")});
+districtContactForm.addEventListener("submit",async e=>{
+ e.preventDefault();if(contactSending)return;
+ const t=CONTACT_TEXT[preferredLanguage]||CONTACT_TEXT.en, f=districtContactForm.elements;
+ const email=f.email.value.trim();
+ const invalid=[f.name.value.trim().length<2?f.name:null,f.church.value.trim().length<2?f.church:null,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?f.email:null].filter(Boolean);
+ if(invalid.length){invalid.forEach(el=>el.setAttribute("aria-invalid","true"));contactSetStatus(t.required);invalid[0].focus();return}
+ const details=["Florida District website inquiry","Church: "+f.church.value.trim(),"Message: "+(f.message.value.trim()||"None"),"",contactSnapshot].join("\n");
+ const request={name:f.name.value.trim(),email,phone:f.phone.value.trim(),projectType:"website",projectStage:"planning",description:details,website:"",startedAt:contactStarted};
+ districtContactFallback.href=contactEmailDraft();
+ if(JSON.stringify(request).length>24000||details.length>4000){contactSetStatus(t.failed);districtContactFallback.hidden=false;return}
+ contactSending=true;districtContactSend.disabled=true;districtContactSend.textContent=t.sending;contactSetStatus("");
+ try{
+  const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(request)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw Error("Delivery was not confirmed");
+  contactSetStatus(result.mode==="saved"?t.saved:t.success);
+  districtContactForm.querySelectorAll("input,textarea").forEach(el=>el.disabled=true);
+  districtContactSend.hidden=true;
+  if(result.mode==="saved")districtContactFallback.hidden=false;
+ }catch{
+  contactSetStatus(t.failed);districtContactFallback.hidden=false;
+ }finally{
+  contactSending=false;districtContactSend.disabled=false;districtContactSend.textContent=t.send;
+ }
+});
+
 function go(next){
  screen=next;
  document.body.dataset.current=screen;
