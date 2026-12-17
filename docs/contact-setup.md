@@ -25,11 +25,12 @@ Use a **dedicated Swing Arm Supabase project**, *not* Project 3|26 or Dawn's dat
 
 The table has RLS enabled and no public access. Only the Vercel function uses the service key to insert; no browser can read the submissions. Store successes return mode `saved`, and dual success returns `emailed_and_saved`. If neither provider accepts the submission, the API returns an error and the modal offers a mailto draft. Do not count draft opens as delivered.
 
-The server never logs inquiry contents. This integration does not by itself provide spam-rate limiting; consider provider-side rate limits or CAPTCHA before advertising high-volume traffic.
+The server never logs inquiry contents. Public inquiries use a hidden honeypot, a ~3-second minimum fill time (missing/invalid/future timestamps are allowed), conservative linked-ad filtering, and a best-effort in-memory limit of 8 attempts per IP per 15 minutes. Filtered submissions receive the same HTTP 200 success shape without any email or storage. The limiter is per warm serverless instance only, is not shared across instances, and resets on cold start; it is not a hard global quota.
 
 ## Smoke checks
 
 - `GET /api/contact` -> 405.
-- Invalid JSON, invalid contact details, fast submit or filled honeypot -> 4xx; no delivery.
+- Invalid JSON or legitimate invalid contact details -> 4xx; no delivery.
+- Filled honeypot, confirmed under-3-second submit, linked spam or excess repeated attempts -> silent 200, no delivery or persistence.
 - Valid submission without configured providers -> 503 and a manual email-draft fallback.
 - Only after credentials exist: test actual delivery/storage and receive 200.

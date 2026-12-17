@@ -630,6 +630,7 @@ label.choice:focus-within{box-shadow:0 0 0 3px #f0a16b75}
   <div class="district-contact-top"><div><span class="language-kicker">Swing Arm Studios · Florida District</span><h2 id="districtContactTitle"></h2></div><button type="button" class="district-contact-close" id="districtContactClose" aria-label="Close">×</button></div>
   <p class="district-contact-intro" id="districtContactIntro"></p>
   <form id="districtContactForm" novalidate>
+   <div hidden aria-hidden="true"><label>Leave this field blank<input type="text" name="officeExtensionNote" autocomplete="off" tabindex="-1"></label></div>
    <div class="district-contact-fields">
     <label><span data-contact-text="name"></span><input name="name" id="districtContactName" autocomplete="name" maxlength="120" required></label>
     <label><span data-contact-text="church"></span><input name="church" id="districtContactChurch" autocomplete="organization" maxlength="140" required></label>
@@ -1414,7 +1415,7 @@ districtContactForm.addEventListener("submit",async e=>{
  const invalid=[f.name.value.trim().length<2?f.name:null,f.church.value.trim().length<2?f.church:null,!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?f.email:null].filter(Boolean);
  if(invalid.length){invalid.forEach(el=>el.setAttribute("aria-invalid","true"));contactSetStatus(t.required);invalid[0].focus();return}
  const details=["Florida District website inquiry","Church: "+f.church.value.trim(),"Message: "+(f.message.value.trim()||"None"),"",contactSnapshot].join("\n");
- const request={name:f.name.value.trim(),email,phone:f.phone.value.trim(),projectType:"website",projectStage:"planning",description:details,website:"",startedAt:contactStarted};
+ const request={name:f.name.value.trim(),email,phone:f.phone.value.trim(),projectType:"website",projectStage:"planning",description:details,officeExtensionNote:f.officeExtensionNote.value,startedAt:contactStarted};
  districtContactFallback.href=contactEmailDraft();
  if(JSON.stringify(request).length>24000||details.length>4000){contactSetStatus(t.failed);districtContactFallback.hidden=false;return}
  contactSending=true;districtContactSend.disabled=true;districtContactSend.textContent=t.sending;contactSetStatus("");
