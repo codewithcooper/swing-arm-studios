@@ -6,6 +6,8 @@ const TYPES = new Set(["new_app", "existing_app", "website", "care", "other"]);
 const STAGES = new Set(["idea", "planning", "building", "stuck", "launched"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const { shouldSilentlyDrop } = require("../lib/contact-spam");
+
 function respond(res, status, body) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -107,10 +109,13 @@ module.exports = async function handler(req, res) {
     return respond(res, 400, { ok: false, message: "Invalid message format." });
   if (JSON.stringify(body).length > 24000)
     return respond(res, 413, { ok: false, message: "Message is too long." });
-  // Honeypot and minimum human fill time discourage common automated spam.
-  const elapsed = Date.now() - Number(body.startedAt);
-  if (value(body.website, 100) || !Number.isFinite(elapsed) || elapsed < 1200 || elapsed > 86400000)
-    return respond(res, 400, { ok: false, message: "Please reopen the form and try again." });
+  // Suspicious messages must not trigger any delivery or persistence.
+  // The response has the same success shape and status as a real submission.
+  if (shouldSilentlyDrop(body, req.headers)) {
+    const storage = Boolean(process.env.CONTACT_SUPABASE_URL && process.env.CONTACT_SUPABASE_SERVICE_ROLE_KEY);
+    const email = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
+    return respond(res, 200, { ok: true, mode: storage && email ? "emailed_and_saved" : email ? "emailed" : "saved" });
+  }
   const inquiry = {
     name: value(body.name, 120),
     email: value(body.email, 254),
