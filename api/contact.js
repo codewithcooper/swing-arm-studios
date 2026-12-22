@@ -6,7 +6,7 @@ const TYPES = new Set(["new_app", "existing_app", "website", "care", "other"]);
 const STAGES = new Set(["idea", "planning", "building", "stuck", "launched"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const { shouldSilentlyDrop } = require("../lib/contact-spam");
+const { shouldSilentlyDrop, linkCount } = require("../lib/contact-spam");
 
 function respond(res, status, body) {
   res.setHeader("Cache-Control", "no-store");
@@ -47,7 +47,7 @@ async function storeInquiry(inquiry) {
     return false;
   }
 }
-async function emailInquiry(inquiry) {
+async function emailInquiry(inquiry, manyLinks) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!key || !from) return false;
@@ -71,7 +71,7 @@ async function emailInquiry(inquiry) {
       body: JSON.stringify({
         from, to: [to],
         reply_to: inquiry.email,
-        subject: "Swing Arm inquiry: " + inquiry.projectType,
+        subject: (manyLinks ? "[many links] " : "") + "Swing Arm inquiry: " + inquiry.projectType,
         text: message
       }),
       signal: AbortSignal.timeout(8000)
@@ -139,7 +139,7 @@ module.exports = async function handler(req, res) {
   // Save first: if email is not yet available, a durable private row still
   // counts as received. No success is reported if both providers fail.
   const saved = hasStorage ? await storeInquiry(inquiry) : false;
-  const emailed = hasEmail ? await emailInquiry(inquiry) : false;
+  const emailed = hasEmail ? await emailInquiry(inquiry, linkCount(body) >= 6) : false;
   if (!saved && !emailed)
     return respond(res, 502, { ok: false, message: "Submission could not be saved or emailed. Please try the email draft." });
   return respond(res, 200, {
