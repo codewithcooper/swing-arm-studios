@@ -341,7 +341,7 @@ footer strong{color:#fff}
 </div>
 </section>
 
-<div class="hp" aria-hidden="true"><label>Leave this field blank<input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<div hidden aria-hidden="true"><label>Leave this field blank<input type="text" id="officeExtensionNote" name="officeExtensionNote" tabindex="-1" autocomplete="off"></label></div>
 
 <p class="small">When you submit, this form goes to Swing Arm Studios, and we will reply by email.</p>
 <div class="errorbox" id="errorBox" hidden role="alert"><strong>Your form did not go through.</strong> Please email your answers to <a href="mailto:brian@swingarmstudios.com">brian@swingarmstudios.com</a> so nothing is lost, or check your connection and submit again. Your answers are still on this page.</div>
@@ -366,6 +366,7 @@ footer strong{color:#fff}
    placeholder in this file.
    ============================================================ */
 const FORM_ENDPOINT = "https://www.swingarmstudios.com/api/contact";
+const formStartedAt = Date.now();
 
 (function () {
   var form = document.getElementById("intakeForm");
@@ -558,7 +559,7 @@ const FORM_ENDPOINT = "https://www.swingarmstudios.com/api/contact";
     /* Honeypot: a real person never fills this hidden field.
        If it has a value, quietly show the thank-you state and
        send nothing. */
-    if (document.getElementById("website_url").value) {
+    if (document.getElementById("officeExtensionNote").value) {
       showSuccess();
       return;
     }
@@ -570,20 +571,25 @@ const FORM_ENDPOINT = "https://www.swingarmstudios.com/api/contact";
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending...";
     var data = collect();
-    var payload = Object.assign({}, data, {
-      name: data.contact_name,
-      church: data.church_name,
+    var payload = {
+      name: data.church_name,
       email: data.contact_email,
       phone: data.contact_phone,
-      message: formatMessage(data)
-    });
+      projectType: "website",
+      projectStage: "planning",
+      description: formatMessage(data),
+      officeExtensionNote: document.getElementById("officeExtensionNote").value,
+      startedAt: formStartedAt
+    };
     fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     }).then(function (res) {
-      if (!res.ok) throw new Error("Submit failed with status " + res.status);
-      showSuccess();
+      return res.json().catch(function () { return {}; }).then(function (result) {
+        if (!res.ok || !result.ok) throw new Error("Submit failed with status " + res.status);
+        showSuccess();
+      });
     }).catch(function () {
       errorBox.hidden = false;
       submitBtn.disabled = false;
