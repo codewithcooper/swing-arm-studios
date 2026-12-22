@@ -22,11 +22,12 @@ process.env.CONTACT_FROM_EMAIL = "sender@example.invalid";
 process.env.CONTACT_TO_EMAIL = "recipient@example.invalid";
 delete process.env.CONTACT_SUPABASE_URL;
 delete process.env.CONTACT_SUPABASE_SERVICE_ROLE_KEY;
-let sent = 0, id = 0;
+let sent = 0, id = 0, lastSentBody = null;
 global.fetch = async (url, options) => {
   assert.equal(url, "https://api.resend.com/emails");
   assert.equal(options.method, "POST");
   sent += 1;
+  try { lastSentBody = JSON.parse(options.body); } catch { lastSentBody = null; }
   return { ok: true, status: 200 };
 };
 test.after(() => {
@@ -82,11 +83,29 @@ test("missing, invalid, and future timestamps remain accessible", async () => {
   assert.equal(sent, 3);
 });
 
-test("three links across fields silently drop", async () => {
+test("three links across fields still deliver", async () => {
   sent = 0;
   successful(await post({ name: "Look at https://one.com",
     phone: "www.two.com", description: "Read the site third.io for information." }));
-  assert.equal(sent, 0);
+  assert.equal(sent, 1);
+});
+
+test("an intake full of links and email addresses delivers", async () => {
+  sent = 0;
+  successful(await post({ description:
+    "Church email: office@samplechurch.org\nContact email: pastor@samplechurch.org\n" +
+    "Logo folder: https://example.com/logo-folder\nPhotos folder: https://example.com/photos\n" +
+    "Giving link: https://example.com/give\nFacebook: facebook.com/samplechurch" }));
+  assert.equal(sent, 1);
+});
+
+test("six or more links deliver with a many-links subject flag", async () => {
+  sent = 0;
+  successful(await post({ description:
+    "See https://one.com and https://two.com and https://three.com and " +
+    "https://four.com and https://five.com and https://six.com for our work." }));
+  assert.equal(sent, 1);
+  assert.match(lastSentBody.subject, /^\[many links\] /);
 });
 
 test("linked SEO or marketing sales offers silently drop, but requesting SEO help does not", async () => {
